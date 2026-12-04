@@ -469,6 +469,15 @@
     }
 
     const itemClass = proj.zone === 'digital' ? 'gallery-item gallery-item--dark' : 'gallery-item';
+    const externalCtaHTML = proj.externalCta && proj.externalCta.url ? `
+      <div class="proj-modal__cta">
+        <a href="${proj.externalCta.url}" class="btn btn--primary btn-kinetic proj-modal__cta-btn" target="_blank" rel="noopener noreferrer">
+          ${buildKineticButtonMarkup(proj.externalCta.label, false)}
+          <span class="proj-modal__cta-icon" aria-hidden="true">↗</span>
+        </a>
+        ${proj.externalCta.note ? `<span class="proj-modal__cta-note">${proj.externalCta.note}</span>` : ''}
+      </div>
+    ` : '';
 
     const body = document.getElementById('project-modal-body');
     body.innerHTML = `
@@ -480,6 +489,7 @@
           ${proj.tags.map((t) => `<span class="chip">${t}</span>`).join('')}
         </div>
       </div>
+      ${externalCtaHTML}
 
       <div class="${galleryClasses.join(' ')}">
         ${proj.gallery.map((src) => `<button type="button" class="${itemClass}" data-zoom-img="${src}" aria-label="${proj.title}"><img src="${src}" alt="${proj.title}" loading="lazy"></button>`).join('')}

@@ -345,28 +345,31 @@ window.AZ_CONFIG = {
           id: 'menir',
           zone: 'digital',
           title: 'Menir',
-          meta: 'FOCUS · APP BLOCKER',
-          summary: 'Break mindless scrolling in seconds — solve three quick mental math challenges before opening distracting apps.',
-          cover: 'assets/images/software/menir-01-dashboard.png',
-          coverFit: 'cover',
-          coverPosition: 'center 24%',
-          coverBg: '#08090b',
-          hoverCover: 'assets/images/software/menir-02-reto.png',
-          hoverFit: 'cover',
-          hoverPosition: 'center 26%',
-          hoverBg: '#08090b',
-          galleryLayout: 'portrait',
+          meta: 'APP BLOCKER · FREE ON IOS',
+          summary: 'Solve 3 quick mental math problems before opening Instagram, TikTok or YouTube — or close the app and break autopilot.',
+          cover: 'assets/images/software/menir-cover.png',
+          coverFit: 'contain',
+          coverBg: '#08090c',
+          hoverCover: 'assets/images/software/menir-slide-01.png',
+          hoverFit: 'contain',
+          hoverBg: '#F4F3EF',
+          galleryLayout: 'landscape',
           gallery: [
-            'assets/images/software/menir-01-dashboard.png',
-            'assets/images/software/menir-02-reto.png',
-            'assets/images/software/menir-03-dificultad.png',
-            'assets/images/software/menir-04-apps.png'
+            'assets/images/software/menir-slide-01.png',
+            'assets/images/software/menir-slide-02.png',
+            'assets/images/software/menir-slide-03.png',
+            'assets/images/software/menir-slide-04.png'
           ],
-          description: 'Reclaim your attention without rigid lockouts. Whenever you reach for Instagram, TikTok or YouTube on autopilot, Menir inserts a calm, customizable mental pause so you only enter when you truly choose to.',
-          tags: ['App Blocker', 'Attention Control', 'Mental Pause', 'Customizable Difficulty', '100% Private'],
+          externalCta: {
+            label: 'Download free on App Store',
+            url: 'https://apps.apple.com/us/app/menir-bloqueador-de-apps/id6831104861',
+            note: 'iOS App Store · Android coming soon'
+          },
+          description: 'Menir stops mindless scrolling without locking you out of your phone. Pick the apps that steal your time, set your difficulty and choose a 3 to 15 minute pass: every time you open one on autopilot, you either solve 3 quick math challenges or tap Give up to return home. Completely free, bilingual (ES/EN) and 100% private on your device — no account, no cloud and zero data collected.',
+          tags: ['App Blocker', 'Mental Math Gate', 'Timed Passes (3–15 min)', 'Free · No Account', '100% Private Offline'],
           highlights: [
-            { title: 'Stops Autopilot', text: 'Interrupts impulsive app opens at the exact moment of habit and repeats on timed intervals.' },
-            { title: 'Tailored to You', text: 'Pick the apps to guard, operation types, difficulty level and time passes with full daily stats.' }
+            { title: '3 Challenges or Walk Away', text: 'Every attempt to open a guarded app asks for 3 mental math problems. Most of the time, that small effort alone makes you close it and move on.' },
+            { title: 'Your Rules, Zero Tracking', text: 'Choose your apps, math types, difficulty (Light, Medium, Hard) and 3 to 15 min passes. Track impulses blocked locally with zero data collected.' }
           ]
         },
         {
@@ -690,28 +693,31 @@ window.AZ_CONFIG = {
           id: 'menir',
           zone: 'digital',
           title: 'Menir',
-          meta: 'ENFOQUE · BLOQUEADOR DE APPS',
-          summary: 'Frena el scroll automático al instante — resuelve tres micro-retos mentales antes de abrir tus apps más adictivas.',
-          cover: 'assets/images/software/menir-01-dashboard.png',
-          coverFit: 'cover',
-          coverPosition: 'center 24%',
-          coverBg: '#08090b',
-          hoverCover: 'assets/images/software/menir-02-reto.png',
-          hoverFit: 'cover',
-          hoverPosition: 'center 26%',
-          hoverBg: '#08090b',
-          galleryLayout: 'portrait',
+          meta: 'BLOQUEADOR DE APPS · GRATIS EN IOS',
+          summary: 'Resuelve 3 cuentas de cálculo mental antes de abrir Instagram, TikTok o YouTube — o cierra al instante y rompe el piloto automático.',
+          cover: 'assets/images/software/menir-cover.png',
+          coverFit: 'contain',
+          coverBg: '#08090c',
+          hoverCover: 'assets/images/software/menir-slide-01.png',
+          hoverFit: 'contain',
+          hoverBg: '#F4F3EF',
+          galleryLayout: 'landscape',
           gallery: [
-            'assets/images/software/menir-01-dashboard.png',
-            'assets/images/software/menir-02-reto.png',
-            'assets/images/software/menir-03-dificultad.png',
-            'assets/images/software/menir-04-apps.png'
+            'assets/images/software/menir-slide-01.png',
+            'assets/images/software/menir-slide-02.png',
+            'assets/images/software/menir-slide-03.png',
+            'assets/images/software/menir-slide-04.png'
           ],
-          description: 'Recupera el control de tu atención sin bloqueos extremos. Cada vez que abres Instagram, TikTok o YouTube por inercia, Menir introduce una pausa consciente y configurable para que entres solo cuando de verdad lo decides.',
-          tags: ['Bloqueador de Apps', 'Control de Atención', 'Pausa Consciente', 'Dificultad a Medida', '100% Privada'],
+          externalCta: {
+            label: 'Descargar gratis en App Store',
+            url: 'https://apps.apple.com/us/app/menir-bloqueador-de-apps/id6831104861',
+            note: 'iOS App Store · Android próximamente'
+          },
+          description: 'Menir corta el scroll infinito sin encerrarte fuera de tu propio móvil. Elige las apps que te roban tiempo, ajusta la dificultad y fija un pase de 3 a 15 minutos: cada vez que intentes entrar por inercia, resuelves 3 retos rápidos o pulsas Darse por vencido para volver a lo tuyo. Gratis, bilingüe (ES/EN) y 100 % privada en tu dispositivo: sin cuenta, sin registro y sin recopilar datos.',
+          tags: ['Bloqueador de Apps', '3 Retos Matemáticos', 'Pases de 3 a 15 min', 'Gratis · Sin Cuenta', '100 % Privada Offline'],
           highlights: [
-            { title: 'Corta el Piloto Automático', text: 'Detiene el impulso en el instante exacto y vuelve a activarse por intervalos si sigues dentro.' },
-            { title: 'A tu Medida', text: 'Elige qué apps proteger, el tipo de cálculo, la dificultad y los tiempos de pase con métricas diarias.' }
+            { title: '3 Cuentas o Vuelves a Inicio', text: 'Cada vez que tocas una app protegida, Menir pide 3 cálculos rápidos. La mayoría de las veces te da pereza, cierras y rompes la inercia.' },
+            { title: 'A tu Medida y Sin Rastreo', text: 'Elige apps, operaciones, dificultad (Suave, Medio, Alto) y pases de 3 a 15 min. Mide tus impulsos frenados en local, sin subir ningún dato.' }
           ]
         },
         {
