@@ -1107,6 +1107,17 @@ body.theme-dark .rail-track {
   .knowledge-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .stage-prometeos { grid-template-columns: 1fr; }
   .chapter-software { padding: 40px 20px 70px; }
+  .app-cta-row .btn-light,
+  .app-cta-row .btn-outline-ink {
+    display: flex;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    padding: 14px 18px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
   .stage-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .stage-phones .depth-2, .stage-phones .depth-3, .stage-phones .depth-4 { margin-top: 0; }
 }
