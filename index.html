@@ -1,298 +1,603 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="k-F-rvKp07BLeEjR_oEc_AD0Jj0Vk6Mh3RYX6SqP9bs" />
-  <meta name="description" content="AZdisseny — Physical & Digital Product Engineering Studio. Industrial Design, 3D CAD, Mass Production & Supply Chain, Mobile Apps and Applied AI.">
-  <meta name="author" content="A-Z DISSENY, SL">
-  <meta name="theme-color" content="#F4F3EF">
+  <meta name="description" content="AZdisseny: estudio de producto físico y digital en Barcelona. Diseño industrial, CAD 3D, producción en serie, apps móviles e IA aplicada." />
+  <meta name="author" content="A-Z DISSENY, SL" />
+  <meta name="theme-color" content="#F4F3EF" />
+  <title>AZ-DISSENY · De la Materia al Software</title>
+  <meta property="og:title" content="AZdisseny · Estudio de producto físico y digital" />
+  <meta property="og:description" content="Traes la idea. La hacemos realidad. Diseño industrial, CAD, producción en serie, apps móviles e IA aplicada." />
+  <meta property="og:url" content="https://azdisseny.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://azdisseny.com/assets/images/bolet-lamp.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AZdisseny · Estudio de producto físico y digital" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-az.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/branding/az-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/branding/az-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 
-  <title>AZdisseny — Physical &amp; Digital Product Studio</title>
-  <meta property="og:title" content="AZdisseny — Physical & Digital Product Studio">
-  <meta property="og:description" content="You bring the idea. We make it real. Industrial design, CAD, mass production, mobile apps and applied AI.">
-  <meta name="twitter:title" content="AZdisseny — Physical & Digital Product Studio">
-
-  <!-- Fonts: Space Grotesk (Display) + DM Sans (Editorial Body) + IBM Plex Mono (Technical Labels) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=27">
-
-  <!-- Favicon -->
-  <link rel="icon" href="assets/images/branding/az-icon.svg?v=22" type="image/svg+xml">
-  <link rel="icon" href="assets/images/branding/az-icon.png?v=22" type="image/png" sizes="512x512">
-  <link rel="apple-touch-icon" href="assets/images/branding/az-icon.png?v=22">
-
-  <!-- Preload Above-the-Fold Hero & Featured Bolet Lamp -->
-  <link rel="preload" as="image" href="assets/images/design/naval-bridge-nda.jpg">
-  <link rel="preload" as="image" href="assets/images/design/bolet-lamp.jpg">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
+<body class="theme-light">
+  <!-- Intro veil -->
+  <div id="intro-veil" aria-hidden="true"></div>
 
-<body>
+  <!-- Fixed Full-Viewport WebGL Stage -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
 
-  <!-- ============================================
-       CLEAN STICKY HEADER (64px)
-       ============================================ -->
-  <header class="site-header" id="site-header">
-    <div class="container site-header__inner">
-      <a href="#top" class="brand" aria-label="AZdisseny Home">
-        <span class="brand__mark" aria-hidden="true">
-          <img src="assets/images/branding/az-icon.svg" alt="" class="brand__icon" width="28" height="28">
-        </span>
-        <span class="brand__wordmark">AZDISSENY</span>
-      </a>
+  <!-- Minimalist Floating Top Bar -->
+  <header class="top-nav" id="top-nav">
+    <a href="#act-hero" class="brand-mark" data-scroll-to="#act-hero" aria-label="AZ-DISSENY">
+      <img src="assets/images/logo-az.svg" alt="AZ-DISSENY" class="brand-logo" />
+      <span class="brand-name">AZ-DISSENY</span>
+    </a>
 
-      <nav class="header-nav" aria-label="Primary Navigation">
-        <a href="#work" class="header-nav__link" data-i18n="nav.work">Physical</a>
-        <a href="#lab" class="header-nav__link" data-i18n="nav.lab">Software &amp; AI</a>
-        <a href="#services" class="header-nav__link" data-i18n="nav.services">Capabilities</a>
-        <a href="#process" class="header-nav__link" data-i18n="nav.process">Process</a>
-      </nav>
+    <nav class="nav-links" aria-label="Navigation">
+      <button class="nav-link is-active" data-scroll-to="#act-hero" data-act="0" data-i18n="nav.origin">00 · Origen</button>
+      <button class="nav-link" data-scroll-to="#act-surfrack" data-act="1" data-i18n="nav.surfrack">01 · Surfrack</button>
+      <button class="nav-link" data-scroll-to="#act-roca" data-act="2" data-i18n="nav.roca">02 · Roca de Foc</button>
+      <button class="nav-link" data-scroll-to="#act-bolet" data-act="3" data-i18n="nav.bolet">03 · Bolet Lamp</button>
+      <button class="nav-link" data-scroll-to="#act-naval" data-act="4" data-i18n="nav.naval">04 · Naval</button>
+      <button class="nav-link" data-scroll-to="#act-software" data-act="5" data-i18n="nav.software">05 · Software e IA</button>
+    </nav>
 
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-switch__btn" data-lang="en" id="btn-lang-en">EN</button>
-          <span class="lang-switch__sep" aria-hidden="true">/</span>
-          <button type="button" class="lang-switch__btn" data-lang="es" id="btn-lang-es">ES</button>
-        </div>
-
-        <button type="button" class="btn btn--primary btn--sm btn-kinetic header-cta" data-open-contact data-i18n-btn="nav.cta">Start a Project</button>
-
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span class="menu-toggle__line"></span>
-          <span class="menu-toggle__line"></span>
-        </button>
+    <div class="nav-right-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-lang="es">ES</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
       </div>
-    </div>
-
-    <!-- Full-Height Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-      <div class="container mobile-drawer__inner">
-        <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
-          <a href="#work" class="mobile-drawer__link" data-i18n="nav.work">Physical</a>
-          <a href="#lab" class="mobile-drawer__link" data-i18n="nav.lab">Software &amp; AI</a>
-          <a href="#services" class="mobile-drawer__link" data-i18n="nav.services">Capabilities</a>
-          <a href="#process" class="mobile-drawer__link" data-i18n="nav.process">Process</a>
-        </nav>
-        <div class="mobile-drawer__footer">
-          <button type="button" class="btn btn--primary btn-kinetic mobile-drawer__cta" data-open-contact data-i18n-btn="nav.cta">Start a Project</button>
-        </div>
-      </div>
+      <a href="mailto:azdisseny.sl@gmail.com" class="nav-cta" data-i18n="nav.cta">Iniciar proyecto ↗</a>
     </div>
   </header>
 
-  <!-- ============================================
-       MAIN CONTENT
-       ============================================ -->
-  <main id="top" class="site-main">
-
-    <!-- 1. COMPACT ASYMMETRIC KINETIC HERO (2 COLUMNS, LIGHT) -->
-    <section class="hero" aria-label="Hero">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <div class="eyebrow" data-i18n="hero.eyebrow">PHYSICAL &amp; DIGITAL PRODUCT STUDIO · BARCELONA</div>
-          <h1 class="hero__title" data-i18n="hero.title">You bring the idea.<br>We make it real.</h1>
-          <p class="hero__subtitle" data-i18n="hero.subtitle">
-            End-to-end product engineering — from 3D CAD, prototyping and mass production with suppliers to mobile apps and applied AI.
-          </p>
-          <div class="hero__actions">
-            <button type="button" class="btn btn--primary btn-kinetic" data-open-contact data-i18n-btn="hero.ctaPrimary">Start a Project</button>
-            <a href="#work" class="btn btn--outline btn-kinetic" data-i18n-btn="hero.ctaSecondary">Explore Work</a>
-          </div>
-        </div>
-
-        <div class="hero__media" id="hero-showcase">
-          <div class="hero-frame">
-            <div class="hero-frame__viewport" id="hero-slides">
-              <!-- 4 unique engineering slides with Ken Burns injected by JS -->
-            </div>
-            <div class="hero-frame__progress" aria-hidden="true">
-              <div class="hero-frame__progress-fill" id="hero-progress-fill"></div>
-            </div>
-            <div class="hero-frame__bar">
-              <div class="hero-frame__meta">
-                <span class="hero-frame__counter" id="hero-counter">01 / 04</span>
-                <span class="hero-frame__caption" id="hero-caption"></span>
-              </div>
-              <div class="hero-frame__controls">
-                <div class="hero-frame__dots" id="hero-indicators" role="tablist" aria-label="Hero slides"></div>
-                <div class="hero-frame__arrows">
-                  <button type="button" class="icon-btn" id="hero-prev" aria-label="Previous slide">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
-                  </button>
-                  <button type="button" class="icon-btn" id="hero-next" aria-label="Next slide">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><polyline points="9 18 15 12 9 6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. CONTINUOUS MONOCHROME KINETIC STRIP -->
-    <div class="kinetic-strip" aria-hidden="true">
-      <div class="kinetic-strip__track" id="kinetic-track"></div>
+  <!-- Subtle Vertical Chapter Rail -->
+  <aside class="phase-rail" aria-hidden="true">
+    <div class="rail-track">
+      <div class="rail-fill" id="rail-fill"></div>
     </div>
+    <span class="rail-code" id="rail-code">00 / 05</span>
+  </aside>
 
-    <!-- 3. 01 / PHYSICAL PRODUCTS (LIGHT ZONE, BOLET SPOTLIGHT + 3 KINETIC CARDS) -->
-    <section id="work" class="section section--work">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="eyebrow" data-i18n="work.eyebrow">01 / PHYSICAL PRODUCTS</span>
-          <h2 class="section__title" data-i18n="work.title">Industrial Design, R&amp;D &amp; Mass Production.</h2>
-          <p class="section__desc" data-i18n="work.desc">
-            Biomaterial innovation, parametric lighting, mechanical assemblies and series manufacturing led directly with fabricators.
+  <!-- Scrollable Editorial Storytelling -->
+  <main id="scroll-root">
+    <!-- =========================================================
+         CHAPTER 0 · EL ORIGEN — BOLA LÍQUIDA YIN-YANG
+         ========================================================= -->
+    <section class="chapter chapter-hero" id="act-hero" data-act="0">
+      <div class="hero-backdrop-word" aria-hidden="true">
+        <span class="giant-word">AZ</span>
+        <span class="giant-word">DISSENY</span>
+      </div>
+
+      <div class="hero-top-meta">
+        <span class="mono-tag" data-i18n="hero.metaLeft">ESTUDIO DE PRODUCTO FÍSICO Y DIGITAL · BARCELONA</span>
+        <span class="mono-tag" data-i18n="hero.metaRight">A · MATERIA / Z · SOFTWARE</span>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="hero-headline-block">
+          <h1 data-i18n-html="hero.title">Toda idea nace sin forma.<br /><em>Nosotros la materializamos.</em></h1>
+          <p class="editorial-lead" data-i18n="hero.lead">
+            Diseño industrial, ingeniería y software propio bajo una misma dirección de arte.
           </p>
         </div>
 
-        <div id="hardware-featured">
-          <!-- Featured Spotlight: Bolet Lamp injected by JS -->
-        </div>
-
-        <div class="work-grid work-grid--3" id="hardware-grid">
-          <!-- 3 physical project cards with hover crossfade injected by JS -->
-        </div>
+        <button class="scroll-cue" data-scroll-to="#act-surfrack" type="button">
+          <span class="mono-tag" data-i18n="hero.cue">EXPLORAR LA OBRA</span>
+          <span class="cue-arrow">↓</span>
+        </button>
       </div>
     </section>
 
-    <!-- 4. 02 / SOFTWARE, APPS & APPLIED AI (FULL-BLEED DARK GRAPHITE ZONE) -->
-    <section id="lab" class="section section--lab">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="eyebrow" data-i18n="lab.eyebrow">02 / SOFTWARE, APPS &amp; APPLIED AI</span>
-          <h2 class="section__title" data-i18n="lab.title">Digital Products and AI Systems.</h2>
-          <p class="section__desc" data-i18n="lab.desc">
-            In-house mobile apps and AI tools designed to solve real everyday problems with clarity and craft.
+    <!-- =========================================================
+         CHAPTER 1 · SURFRACK — LÍQUIDO CONVERTIDO EN ESTRUCTURA
+         ========================================================= -->
+    <section class="chapter chapter-editorial layout-split" id="act-surfrack" data-act="1">
+      <div class="editorial-shell">
+        <div class="editorial-copy-col">
+          <span class="mono-tag" data-i18n="surfrack.kicker">01 / DISEÑO INDUSTRIAL · CAD 3D</span>
+          <h2 class="chapter-title">Surfrack</h2>
+          <p class="editorial-lead" data-i18n-html="surfrack.lead">
+            <strong>Líquido convertido en estructura.</strong> Un soporte vertical escultórico impreso en 3D
+            con base fluida anti-vuelco, pensado para sostener una tabla 5'10" como una pieza de galería.
           </p>
+
+          <div class="inline-specs">
+            <div>
+              <span class="spec-k" data-i18n="surfrack.spec1K">GEOMETRÍA</span>
+              <span class="spec-v" data-i18n="surfrack.spec1V">Tres quillas thruster · 2 piezas ensamblables</span>
+            </div>
+            <div>
+              <span class="spec-k" data-i18n="surfrack.spec2K">PROCESO</span>
+              <span class="spec-v" data-i18n="surfrack.spec2V">CAD paramétrico · Impresión 3D Bambu P1S</span>
+            </div>
+          </div>
+
+          <div class="editorial-thumbs">
+            <figure
+              class="thumb-item"
+              data-lightbox="assets/images/surfrack-tabla.webp"
+              data-caption-es="Surfrack v2 · Tabla 5'10&quot; en equilibrio vertical sobre parquet"
+              data-caption-en="Surfrack v2 · 5'10&quot; surfboard in vertical balance on wood floor"
+            >
+              <img src="assets/images/surfrack-tabla.webp" alt="Surfrack" loading="lazy" />
+              <figcaption data-i18n="surfrack.thumb1">En uso · 5'10" ↗</figcaption>
+            </figure>
+            <figure
+              class="thumb-item"
+              data-lightbox="assets/images/surfrack-splash.webp"
+              data-caption-es="Surfrack v2 · Detalle de la base líquida anti-vuelco"
+              data-caption-en="Surfrack v2 · Fluid anti-tip base detail"
+            >
+              <img src="assets/images/surfrack-splash.webp" alt="Surfrack detail" loading="lazy" />
+              <figcaption data-i18n="surfrack.thumb2">Base líquida ↗</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="lab-grid" id="software-grid">
-          <!-- 5 software cards with hover crossfade + 1 balanced CTA card injected by JS -->
+        <div class="editorial-visual-col">
+          <div
+            class="surfrack-reel-showcase"
+            data-lightbox="assets/images/surfrack-render.webp"
+            data-caption-es="Surfrack v2 · Render 360° de estudio negro mate"
+            data-caption-en="Surfrack v2 · Matte black 360° studio render"
+          >
+            <video
+              id="surfrack-video"
+              src="assets/video/surfrack-360.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+            <span class="visual-caption mono-tag" data-i18n="surfrack.reelCaption">RENDER 360° REAL · NEGRO MATE</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 03 / CAPABILITIES (LIGHT ZONE, 100% TYPOGRAPHIC — ZERO REPEATED PHOTOS) -->
-    <section id="services" class="section section--services">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="eyebrow" data-i18n="services.eyebrow">03 / CAPABILITIES</span>
-          <h2 class="section__title" data-i18n="services.title">From raw concept to factory floor &amp; app launch.</h2>
-          <p class="section__desc" data-i18n="services.desc">
-            Most studios stop at renders. We design, engineer, manage suppliers for mass production, and build the software around your product.
+    <!-- =========================================================
+         CHAPTER 2 · ROCA DE FOC — LUZ ESCULPIDA
+         ========================================================= -->
+    <section class="chapter chapter-editorial layout-split is-reversed" id="act-roca" data-act="2">
+      <div class="editorial-shell">
+        <div class="editorial-copy-col">
+          <span class="mono-tag" data-i18n="roca.kicker">02 / LUZ ESCULPIDA · RESERVA ABIERTA · 50 €</span>
+          <h2 class="chapter-title">Roca de Foc</h2>
+          <p class="editorial-lead" data-i18n="roca.lead">
+            Cinco pétalos orgánicos impresos en 3D en PLA que envuelven una esfera de luz cálida
+            y proyectan sombras vivas sobre la arquitectura.
           </p>
+
+          <div class="inline-specs">
+            <div>
+              <span class="spec-k" data-i18n="roca.spec1K">FABRICACIÓN</span>
+              <span class="spec-v" data-i18n="roca.spec1V">Impresa en 3D en PLA tono hueso mate</span>
+            </div>
+            <div>
+              <span class="spec-k" data-i18n="roca.spec2K">DISPONIBILIDAD</span>
+              <span class="spec-v" data-i18n="roca.spec2V">Reservas abiertas sin pago previo · 50 €</span>
+            </div>
+          </div>
+
+          <div class="editorial-actions">
+            <button
+              class="btn-ink"
+              data-lightbox="assets/images/roca-de-foc.webp"
+              data-caption-es="Roca de Foc · Lámpara impresa en 3D en PLA · Reserva abierta 50 €"
+              data-caption-en="Roca de Foc · 3D-printed PLA lamp · Open for reservations €50"
+              data-i18n="roca.cta"
+            >
+              Ver a pantalla completa ↗
+            </button>
+          </div>
         </div>
 
-        <div class="services-grid" id="services-grid">
-          <!-- 3 architectural typographic capability columns injected by JS -->
-        </div>
-
-        <div class="services-cta-bar reveal">
-          <p class="services-cta-bar__note" data-i18n="services.note">Product Design · Mass Production · Software &amp; AI</p>
-          <button type="button" class="btn btn--primary btn-kinetic" data-open-contact data-i18n-btn="services.cta">Discuss Your Idea</button>
+        <div class="editorial-visual-col">
+          <figure
+            class="hero-gallery-print warm-aura"
+            data-parallax-media="0.06"
+            data-lightbox="assets/images/roca-de-foc.webp"
+            data-caption-es="Roca de Foc · Ambiente interior cálido (PLA impreso en 3D · 50 €)"
+            data-caption-en="Roca de Foc · Warm interior lighting (3D-printed PLA · €50)"
+          >
+            <img src="assets/images/roca-de-foc.webp" alt="Roca de Foc" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 6. 04 / HOW WE WORK — 4 HORIZONTAL PHASES (LIGHT ZONE) -->
-    <section id="process" class="section section--process">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="eyebrow" data-i18n="process.eyebrow">04 / HOW WE WORK</span>
-          <h2 class="section__title" data-i18n="process.title">One studio. Four clear phases.</h2>
+    <!-- =========================================================
+         CHAPTER 3 · BOLET LAMP — MATERIA VIVA
+         ========================================================= -->
+    <section class="chapter chapter-editorial layout-split" id="act-bolet" data-act="3">
+      <div class="editorial-shell">
+        <div class="editorial-copy-col">
+          <span class="mono-tag" data-i18n="bolet.kicker">03 / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS</span>
+          <h2 class="chapter-title">Bolet Lamp</h2>
+          <p class="editorial-lead" data-i18n="bolet.lead">
+            Lámpara circular 100% biodegradable cultivada en micelio orgánico dentro de moldes 3D a medida.
+            Se enciende y regula pasando la mano, sin tocar el material.
+          </p>
+
+          <div class="inline-specs">
+            <div>
+              <span class="spec-k" data-i18n="bolet.spec1K">INTERACCIÓN</span>
+              <span class="spec-v" data-i18n="bolet.spec1V">Sensor de proximidad sin contacto integrado</span>
+            </div>
+            <div>
+              <span class="spec-k" data-i18n="bolet.spec2K">INGENIERÍA</span>
+              <span class="spec-v" data-i18n="bolet.spec2V">Moldes 3D de densidad variable · encastres snap-fit</span>
+            </div>
+          </div>
+
+          <div class="editorial-actions">
+            <button
+              class="btn-outline-ink"
+              data-lightbox="assets/images/bolet-lamp.jpg"
+              data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio y sensor sin contacto"
+              data-caption-en="Bolet Lamp · Real photograph of mycelium prototype and contactless sensor"
+              data-i18n="bolet.cta"
+            >
+              Ver fotografía real ↗
+            </button>
+          </div>
         </div>
 
-        <div class="process-grid" id="process-grid">
-          <!-- 4 process steps injected by JS -->
+        <div class="editorial-visual-col">
+          <figure
+            class="hero-gallery-print warm-aura"
+            data-parallax-media="0.06"
+            data-lightbox="assets/images/bolet-lamp.jpg"
+            data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio con sensor gestual"
+            data-caption-en="Bolet Lamp · Real photograph of mycelium prototype with gesture sensor"
+          >
+            <img src="assets/images/bolet-lamp.jpg" alt="Bolet Lamp" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
 
+
+    <!-- =========================================================
+         CHAPTER 4 · NAVAL — INGENIERÍA EN SERIE (BAJO NDA)
+         ========================================================= -->
+    <section class="chapter chapter-editorial layout-split is-reversed" id="act-naval" data-act="4">
+      <div class="editorial-shell">
+        <div class="editorial-copy-col">
+          <span class="mono-tag" data-i18n="naval.kicker">04 / PRODUCCIÓN EN SERIE · +60 BARCOS · BAJO NDA</span>
+          <h2 class="chapter-title" data-i18n="naval.title">Sistemas navales</h2>
+          <p class="editorial-lead" data-i18n-html="naval.lead">
+            <strong>Del CAD al astillero.</strong> Sistemas electromecánicos interiores, consolas y bastidores de electrónica
+            en chapa marina 5083, diseñados y producidos en serie para más de 60 embarcaciones.
+          </p>
+
+          <div class="inline-specs">
+            <div>
+              <span class="spec-k" data-i18n="naval.spec1K">ESCALA</span>
+              <span class="spec-v" data-i18n="naval.spec1V">+60 barcos · +600 componentes</span>
+            </div>
+            <div>
+              <span class="spec-k" data-i18n="naval.spec2K">CADENA DE SUMINISTRO</span>
+              <span class="spec-v" data-i18n="naval.spec2V">CNC, corte láser y soldadura TIG · control de calidad en taller</span>
+            </div>
+          </div>
+
+          <div class="editorial-thumbs editorial-thumbs-3">
+            <figure
+              class="thumb-item"
+              data-lightbox="assets/images/naval-bridge-nda.jpg"
+              data-caption-es="Puente de mando · Interior electromecánico (imagen representativa · NDA)"
+              data-caption-en="Bridge · Electromechanical interior (representative visual · NDA)"
+            >
+              <img src="assets/images/naval-bridge-nda.jpg" alt="Puente naval" loading="lazy" />
+              <figcaption data-i18n="naval.thumb1">Puente ↗</figcaption>
+            </figure>
+            <figure
+              class="thumb-item"
+              data-lightbox="assets/images/naval-electronics-rack-nda.jpg"
+              data-caption-es="Bastidor de electrónica en chapa marina 5083 (imagen representativa · NDA)"
+              data-caption-en="Electronics rack in marine 5083 sheet metal (representative visual · NDA)"
+            >
+              <img src="assets/images/naval-electronics-rack-nda.jpg" alt="Rack electrónico" loading="lazy" />
+              <figcaption data-i18n="naval.thumb2">Electrónica ↗</figcaption>
+            </figure>
+            <figure
+              class="thumb-item"
+              data-lightbox="assets/images/naval-battery-bay-nda.jpg"
+              data-caption-es="Bodega de baterías bajo cubierta (imagen representativa · NDA)"
+              data-caption-en="Under-deck battery bay (representative visual · NDA)"
+            >
+              <img src="assets/images/naval-battery-bay-nda.jpg" alt="Bodega de baterías" loading="lazy" />
+              <figcaption data-i18n="naval.thumb3">Baterías ↗</figcaption>
+            </figure>
+          </div>
+
+          <p class="nda-note" data-i18n="naval.nda">Imágenes representativas: las fotografías, planos e identidad del cliente están protegidos por NDA.</p>
+        </div>
+
+        <div class="editorial-visual-col">
+          <figure
+            class="hero-gallery-print"
+            data-parallax-media="0.06"
+            data-lightbox="assets/images/naval-vessel-nda.jpg"
+            data-caption-es="Embarcación de alta velocidad (imagen representativa · NDA)"
+            data-caption-en="High-speed vessel (representative visual · NDA)"
+          >
+            <img src="assets/images/naval-vessel-nda.jpg" alt="Embarcación" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 3.5 · EL GIRO (A → Z) — LA MITAD OSCURA INUNDA LA PANTALLA
+         ========================================================= -->
+    <section class="chapter chapter-eclipse" id="act-eclipse" data-act="4.5">
+      <div class="eclipse-statement">
+        <span class="mono-tag" data-i18n="eclipse.kicker">EL GIRO · A → Z</span>
+        <h2 data-i18n-html="eclipse.title">La misma disciplina.<br /><em>En software e IA.</em></h2>
+        <p class="editorial-lead" data-i18n="eclipse.lead">
+          Cuando el objeto físico existe, diseñamos las herramientas digitales que protegen tu atención y ordenan el trabajo real.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 4 · ESPACIO OSCURO — SOFTWARE & IA (PROMETEOS + APPS)
+         ========================================================= -->
+    <section class="chapter chapter-software" id="act-software" data-act="5">
+      <!-- PROMETEOS MONOLITH CARD (AT TOP OF SOFTWARE & AI) -->
+      <div class="prometeos-monolith prometeos-in-dark" id="act-prometeos">
+        <div class="prometeos-top-row">
+          <div class="prometeos-logo-wrap">
+            <img src="assets/images/logo-prometeos.png" alt="prometeOS" class="prometeos-logo" />
+          </div>
+
+          <div class="prometeos-hero-copy">
+            <div class="prometeos-badges">
+              <span class="promo-pill" data-i18n="prometeos.badge1">CÓMO CREO TODO ESTO</span>
+              <span class="promo-pill promo-pill-subtle" data-i18n="prometeos.badge2">SISTEMA MULTI-AGENTE</span>
+            </div>
+            <h2 class="prometeos-title" data-i18n-html="prometeos.title">Creado con <em>prometeOS</em></h2>
+            <p class="prometeos-lead" data-i18n-html="prometeos.lead">
+              Un fundador. Un equipo entero de IA especializada. <strong>prometeOS</strong> es nuestro sistema operativo multi-agente
+              con especialistas dedicados a diseño industrial, software, QA y marketing — creado para materializar cualquier idea,
+              automatizar trabajo real y aprender de cada decisión tuya.
+            </p>
+            <div class="prometeos-cta-row">
+              <a href="mailto:azdisseny.sl@gmail.com?subject=prometeOS%20%E2%80%94%20Demo" class="btn-light" data-i18n="prometeos.cta1">Descubrir prometeOS ↗</a>
+              <button class="btn-ghost-dark" data-scroll-to="#app-medixi" type="button" data-i18n="prometeos.cta2">Explorar las apps ↓</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="knowledge-layers">
+          <div class="layer-item">
+            <span class="mono-tag" data-i18n="prometeos.l1Tag">01 · CEREBRO</span>
+            <h4 data-i18n="prometeos.l1Title">Oficio reutilizable</h4>
+            <p data-i18n="prometeos.l1Desc">Agentes especialistas (CAD, software, diseño, QA, marketing) y leyes de ingeniería reutilizables en cualquier proyecto.</p>
+          </div>
+          <div class="layer-item">
+            <span class="mono-tag" data-i18n="prometeos.l2Tag">02 · EMPRESA</span>
+            <h4 data-i18n="prometeos.l2Title">Memoria de marca</h4>
+            <p data-i18n="prometeos.l2Desc">Tu identidad, estándares visuales, hechos globales y preferencias propias — siempre separados de las reglas genéricas.</p>
+          </div>
+          <div class="layer-item">
+            <span class="mono-tag" data-i18n="prometeos.l3Tag">03 · PROYECTOS</span>
+            <h4 data-i18n="prometeos.l3Title">Estado vivo aislado</h4>
+            <p data-i18n="prometeos.l3Desc">Cada producto mantiene su propio estado vivo, código fuente y entregables para que nada se mezcle ni se pierda.</p>
+          </div>
+          <div class="layer-item">
+            <span class="mono-tag" data-i18n="prometeos.l4Tag">04 · APRENDIZAJE</span>
+            <h4 data-i18n="prometeos.l4Title">Aprende de ti</h4>
+            <p data-i18n="prometeos.l4Desc">Cada corrección se propone y aprueba por capa (Global → Sala → Agente → Proyecto), evolucionando contigo bajo control.</p>
+          </div>
+        </div>
+
+        <div class="floating-stage stage-prometeos">
+          <figure
+            class="float-card depth-1"
+            data-parallax="0.04"
+            data-lightbox="assets/images/prometeos-01.png"
+            data-caption-es="prometeOS · Arquitectura y organigrama operativo"
+            data-caption-en="prometeOS · Operational architecture and agent org chart"
+          >
+            <img src="assets/images/prometeos-01.png" alt="prometeOS" loading="lazy" />
+          </figure>
+          <figure
+            class="float-card depth-2"
+            data-parallax="-0.04"
+            data-lightbox="assets/images/prometeos-02.webp"
+            data-caption-es="prometeOS · Cascada de mando y trazabilidad"
+            data-caption-en="prometeOS · Chain of command and traceability"
+          >
+            <img src="assets/images/prometeos-02.webp" alt="prometeOS" loading="lazy" />
+          </figure>
+          <figure
+            class="float-card depth-3"
+            data-parallax="0.04"
+            data-lightbox="assets/images/prometeos-03.png"
+            data-caption-es="prometeOS · Panel de control multi-agente"
+            data-caption-en="prometeOS · Multi-agent control panel"
+          >
+            <img src="assets/images/prometeos-03.png" alt="prometeOS" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- APP 1: MEDIXI -->
+      <div class="app-beat" id="app-medixi">
+        <div class="app-beat-info">
+          <span class="mono-tag" data-i18n="medixi.kicker">01 · YA EN APP STORE · BARCELONA</span>
+          <h3>mediXI</h3>
+          <p class="editorial-lead" data-i18n="medixi.lead">
+            Encuentra a tu gente en el mundo real. Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona
+            — Creators, Strategy, Design, Tech and AI — con check-in, muro social y chat directo.
+          </p>
+          <ul class="app-pills">
+            <li data-i18n="medixi.p1">Disponible en iOS</li>
+            <li data-i18n="medixi.p2">Mapa en vivo</li>
+            <li data-i18n="medixi.p3">4 Gremios</li>
+            <li data-i18n="medixi.p4">Conexiones reales</li>
+          </ul>
+          <div class="app-cta-row">
+            <a href="https://apps.apple.com/es/app/medixi/id6835656313" target="_blank" rel="noopener noreferrer" class="btn-light" data-i18n="medixi.cta">
+              Descargar en App Store ↗
+            </a>
+          </div>
+        </div>
+        <div class="floating-stage stage-solo">
+          <figure
+            class="float-card depth-1"
+            data-parallax="0.06"
+            data-lightbox="assets/images/medixi-01.webp"
+            data-caption-es="mediXI · Mapa en vivo de cafeterías por gremio en Barcelona (Disponible en App Store)"
+            data-caption-en="mediXI · Live map of curated guild cafés in Barcelona (Available on App Store)"
+          >
+            <img src="assets/images/medixi-01.webp" alt="mediXI" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- APP 2: MENIR -->
+      <div class="app-beat is-reversed">
+        <div class="app-beat-info">
+          <span class="mono-tag" data-i18n="menir.kicker">02 · ENFOQUE · BLOQUEADOR DE APPS</span>
+          <h3>Menir</h3>
+          <p class="editorial-lead" data-i18n="menir.lead">
+            Frena el scroll automático al instante. Tres micro-retos mentales antes de abrir tus apps más adictivas, 100% privado.
+          </p>
+          <ul class="app-pills">
+            <li data-i18n="menir.p1">Pausa consciente</li>
+            <li data-i18n="menir.p2">Retos a medida</li>
+            <li data-i18n="menir.p3">100% Privada</li>
+          </ul>
+        </div>
+        <div class="floating-stage stage-phones">
+          <figure class="float-card depth-1" data-parallax="0.07" data-lightbox="assets/images/menir-01.webp" data-caption-es="Menir · Panel principal y control de atención" data-caption-en="Menir · Main dashboard and attention control">
+            <img src="assets/images/menir-01.webp" alt="Menir" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-2" data-parallax="-0.06" data-lightbox="assets/images/menir-02.png" data-caption-es="Menir · Micro-reto mental antes de abrir apps" data-caption-en="Menir · Quick mental math challenge before opening apps">
+            <img src="assets/images/menir-02.png" alt="Menir" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-3" data-parallax="0.09" data-lightbox="assets/images/menir-03.webp" data-caption-es="Menir · Dificultad adaptable" data-caption-en="Menir · Customizable difficulty">
+            <img src="assets/images/menir-03.webp" alt="Menir" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-4" data-parallax="-0.05" data-lightbox="assets/images/menir-04.webp" data-caption-es="Menir · Selección de apps protegidas" data-caption-en="Menir · Guarded apps selection">
+            <img src="assets/images/menir-04.webp" alt="Menir" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- APP 3: MATINIUM -->
+      <div class="app-beat">
+        <div class="app-beat-info">
+          <span class="mono-tag" data-i18n="matinium.kicker">03 · RITUAL DIARIO · BIENESTAR</span>
+          <h3>Matinium</h3>
+          <p class="editorial-lead" data-i18n="matinium.lead">
+            Empieza el día con claridad y ciérralo en silencio. Diseño circadiano y recorrido guiado de 12 semanas sin rachas ni ruido.
+          </p>
+          <ul class="app-pills">
+            <li data-i18n="matinium.p1">Ritmo circadiano</li>
+            <li data-i18n="matinium.p2">12 semanas</li>
+            <li data-i18n="matinium.p3">Offline privado</li>
+          </ul>
+        </div>
+        <div class="floating-stage stage-wide">
+          <figure class="float-card depth-1" data-parallax="0.07" data-lightbox="assets/images/matinium-hero.webp" data-caption-es="Matinium · Del amanecer al descanso" data-caption-en="Matinium · Morning to night circadian flow">
+            <img src="assets/images/matinium-hero.webp" alt="Matinium" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-2" data-parallax="-0.06" data-lightbox="assets/images/matinium-02.png" data-caption-es="Matinium · Tres prioridades claras cada mañana" data-caption-en="Matinium · Three clear daily priorities every morning">
+            <img src="assets/images/matinium-02.png" alt="Matinium" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-3" data-parallax="0.06" data-lightbox="assets/images/matinium-03.png" data-caption-es="Matinium · Cierre nocturno en negro puro" data-caption-en="Matinium · Pure black evening wind-down">
+            <img src="assets/images/matinium-03.png" alt="Matinium" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- APP 4: PRODUCTY -->
+      <div class="app-beat is-reversed">
+        <div class="app-beat-info">
+          <span class="mono-tag" data-i18n="producty.kicker">04 · ENFOQUE PROFUNDO · EJECUCIÓN</span>
+          <h3>Producty</h3>
+          <p class="editorial-lead" data-i18n="producty.lead">
+            Convierte grandes objetivos en 6 fases ejecutables, entra en modo búnker sin distracciones y mide cada minuto real.
+          </p>
+          <ul class="app-pills">
+            <li data-i18n="producty.p1">Plan en 6 fases</li>
+            <li data-i18n="producty.p2">Modo búnker</li>
+            <li data-i18n="producty.p3">Telemetría real</li>
+          </ul>
+        </div>
+        <div class="floating-stage stage-phones">
+          <figure class="float-card depth-1" data-parallax="0.07" data-lightbox="assets/images/producty-01.webp" data-caption-es="Producty · Modo Búnker sin distracciones" data-caption-en="Producty · Distraction-free Bunker Mode">
+            <img src="assets/images/producty-01.webp" alt="Producty" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-2" data-parallax="-0.06" data-lightbox="assets/images/producty-02.webp" data-caption-es="Producty · Desglose en 6 fases" data-caption-en="Producty · 6-phase executable roadmap">
+            <img src="assets/images/producty-02.webp" alt="Producty" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-3" data-parallax="0.08" data-lightbox="assets/images/producty-03.webp" data-caption-es="Producty · Compromiso de sesión" data-caption-en="Producty · Deep focus session lock">
+            <img src="assets/images/producty-03.webp" alt="Producty" loading="lazy" />
+          </figure>
+          <figure class="float-card depth-4" data-parallax="-0.06" data-lightbox="assets/images/producty-04.webp" data-caption-es="Producty · Medición real del tiempo" data-caption-en="Producty · Real time telemetry">
+            <img src="assets/images/producty-04.webp" alt="Producty" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- OUTRO -->
+      <footer class="dark-outro" id="act-outro">
+        <span class="mono-tag">A-Z DISSENY, SL · BARCELONA</span>
+        <h2 data-i18n-html="outro.title">Traes la idea.<br /><em>La hacemos realidad.</em></h2>
+        <div class="outro-actions">
+          <a href="mailto:azdisseny.sl@gmail.com" class="btn-light">azdisseny.sl@gmail.com ↗</a>
+          <button class="btn-ghost-dark" data-scroll-to="#act-hero" type="button" data-i18n="outro.back">
+            Volver al origen ↑
+          </button>
+        </div>
+        <nav class="legal-links" aria-label="Legal">
+          <button type="button" data-open-legal="aviso" data-i18n="legal.aviso">Aviso legal</button>
+          <button type="button" data-open-legal="privacidad" data-i18n="legal.privacidad">Privacidad</button>
+          <button type="button" data-open-legal="cookies" data-i18n="legal.cookies">Cookies</button>
+        </nav>
+      </footer>
+    </section>
   </main>
 
-  <!-- ============================================
-       ARCHITECTURAL STANDARD FOOTER (LIGHT FLOW)
-       ============================================ -->
-  <footer class="site-footer" id="site-footer" aria-label="Footer">
-    <div class="container">
-      <div class="site-footer__top reveal">
-        <div class="site-footer__cta-block">
-          <span class="eyebrow" data-i18n="footer.eyebrow">START SOMETHING REAL</span>
-          <h2 class="site-footer__headline" data-i18n="footer.headline">Have a product, production run or app in mind?</h2>
-        </div>
-        <button type="button" class="btn btn--primary btn-kinetic" data-open-contact data-i18n-btn="footer.cta">Start a Project</button>
-      </div>
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
 
-      <div class="site-footer__bottom">
-        <div class="site-footer__col">
-          <span class="footer-label" data-i18n="footer.contactLabel">DIRECT</span>
-          <a href="mailto:azdisseny.sl@gmail.com" class="footer-link">azdisseny.sl@gmail.com</a>
-        </div>
-        <div class="site-footer__col">
-          <span class="footer-label" data-i18n="footer.socialLabel">CHANNELS</span>
-          <span class="footer-link footer-link--muted">@azdisseny · Barcelona, EU</span>
-        </div>
-        <div class="site-footer__col">
-          <span class="footer-label" data-i18n="footer.legalLabel">LEGAL</span>
-          <div class="footer-legal-links">
-            <button type="button" class="footer-link" data-open-legal="aviso" data-i18n="footer.legalNotice">Legal Notice</button>
-            <button type="button" class="footer-link" data-open-legal="privacidad" data-i18n="footer.privacy">Privacy</button>
-            <button type="button" class="footer-link" data-open-legal="cookies" data-i18n="footer.cookies">Cookies</button>
-          </div>
-        </div>
-        <div class="site-footer__col site-footer__col--right">
-          <span class="footer-label" data-i18n="footer.entityLabel">ENTITY</span>
-          <span class="footer-link footer-link--muted">© 2026 A-Z DISSENY, SL</span>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============================================
-       PROJECT DETAIL MODAL
-       ============================================ -->
-  <div class="modal hidden" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal__overlay" data-close-modal="project-modal"></div>
-    <div class="modal__panel modal__panel--project">
-      <button type="button" class="modal__close" data-close-modal="project-modal" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div id="project-modal-body"></div>
+  <!-- Legal modal -->
+  <div class="legal-modal" id="legal-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="legal-panel">
+      <button class="lightbox-close" id="legal-close" type="button" aria-label="Close">✕</button>
+      <div id="legal-body"></div>
     </div>
   </div>
 
-  <!-- ============================================
-       CONTACT / PROPOSAL MODAL (FormSubmit.co)
-       ============================================ -->
-  <div class="modal hidden" id="contact-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal__overlay" data-close-modal="contact-modal"></div>
-    <div class="modal__panel modal__panel--contact">
-      <button type="button" class="modal__close" data-close-modal="contact-modal" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div id="contact-modal-body"></div>
-    </div>
-  </div>
-
-  <!-- ============================================
-       LEGAL MODAL (A-Z DISSENY, SL)
-       ============================================ -->
-  <div class="modal hidden" id="legal-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal__overlay" data-close-modal="legal-modal"></div>
-    <div class="modal__panel modal__panel--legal">
-      <button type="button" class="modal__close" data-close-modal="legal-modal" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div id="legal-modal-body"></div>
-    </div>
-  </div>
-
-  <script src="js/config.js?v=28"></script>
-  <script src="js/main.js?v=27"></script>
+  <script type="module" src="app.js?v=19"></script>
 </body>
 </html>
