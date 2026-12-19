@@ -20,24 +20,47 @@
   <link rel="apple-touch-icon" href="assets/images/branding/az-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=38" />
 
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
   </script>
 </head>
 <body class="theme-light">
-  <!-- Intro veil -->
-  <div id="intro-veil" aria-hidden="true"></div>
-
   <!-- Fixed Full-Viewport WebGL Stage -->
   <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
+  <!-- Crisp Static Sculpture Fallback (visible while 3D loads or if WebGL is unavailable) -->
+  <div id="orb-fallback" class="orb-fallback" aria-hidden="true">
+    <svg viewBox="0 0 240 240" width="240" height="240" role="presentation">
+      <defs>
+        <radialGradient id="yy-white" cx="38%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="72%" stop-color="#edece7" />
+          <stop offset="100%" stop-color="#c9cac4" />
+        </radialGradient>
+        <radialGradient id="yy-black" cx="34%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#2a2d36" />
+          <stop offset="48%" stop-color="#0b0d12" />
+          <stop offset="100%" stop-color="#050609" />
+        </radialGradient>
+        <clipPath id="yy-clip"><circle cx="120" cy="120" r="108" /></clipPath>
+      </defs>
+      <g clip-path="url(#yy-clip)">
+        <circle cx="120" cy="120" r="108" fill="url(#yy-white)" />
+        <path d="M120,12 A108,108 0 0,0 120,228 A54,54 0 0,0 120,120 A54,54 0 0,1 120,12 Z" fill="url(#yy-black)" />
+        <circle cx="120" cy="66" r="15" fill="url(#yy-black)" />
+        <circle cx="120" cy="174" r="15" fill="url(#yy-white)" />
+      </g>
+    </svg>
+  </div>
 
   <!-- Minimalist Floating Top Bar -->
   <header class="top-nav" id="top-nav">
@@ -60,9 +83,31 @@
         <button class="lang-btn is-active" type="button" data-lang="es">ES</button>
         <button class="lang-btn" type="button" data-lang="en">EN</button>
       </div>
-      <a href="mailto:azdisseny.sl@gmail.com" class="nav-cta" data-i18n="nav.cta">Iniciar proyecto ↗</a>
+      <button type="button" class="nav-cta" data-open-contact="proyecto" data-i18n="nav.cta">Iniciar proyecto ↗</button>
+      <button
+        type="button"
+        class="nav-menu-toggle"
+        id="mobile-nav-toggle"
+        aria-label="Menú"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
+
+  <!-- Compact Mobile Navigation Drawer -->
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navegación móvil" aria-hidden="true">
+    <button class="mobile-nav-link is-active" type="button" data-scroll-to="#act-hero" data-act="0" data-i18n="nav.origin">00 · Origen</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-surfrack" data-act="1" data-i18n="nav.surfrack">01 · Surfrack</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-roca" data-act="2" data-i18n="nav.roca">02 · Roca de Foc</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-bolet" data-act="3" data-i18n="nav.bolet">03 · Bolet Lamp</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-naval" data-act="4" data-i18n="nav.naval">04 · Naval</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-software" data-act="5" data-i18n="nav.software">05 · Software e IA</button>
+    <button type="button" class="mobile-nav-cta" data-open-contact="proyecto" data-i18n="nav.cta">Iniciar proyecto ↗</button>
+  </nav>
 
   <!-- Subtle Vertical Chapter Rail -->
   <aside class="phase-rail" aria-hidden="true">
@@ -159,11 +204,11 @@
             <video
               id="surfrack-video"
               src="assets/video/surfrack-360.mp4"
-              autoplay
+              poster="assets/images/surfrack-render.webp"
               muted
               loop
               playsinline
-              preload="auto"
+              preload="none"
             ></video>
             <span class="visual-caption mono-tag" data-i18n="surfrack.reelCaption">RENDER 360° REAL · NEGRO MATE</span>
           </div>
@@ -172,181 +217,360 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 2 · ROCA DE FOC — LUZ ESCULPIDA
+         CHAPTERS 2–4 · ARCHIVO FÍSICO — ACORDEÓN EDITORIAL
          ========================================================= -->
-    <section class="chapter chapter-editorial layout-split is-reversed" id="act-roca" data-act="2">
-      <div class="editorial-shell">
-        <div class="editorial-copy-col">
-          <span class="mono-tag" data-i18n="roca.kicker">02 / LUZ ESCULPIDA · RESERVA ABIERTA · 50 €</span>
-          <h2 class="chapter-title">Roca de Foc</h2>
-          <p class="editorial-lead" data-i18n="roca.lead">
-            Cinco pétalos orgánicos impresos en 3D en PLA que envuelven una esfera de luz cálida
-            y proyectan sombras vivas sobre la arquitectura.
-          </p>
-
-          <div class="inline-specs">
-            <div>
-              <span class="spec-k" data-i18n="roca.spec1K">FABRICACIÓN</span>
-              <span class="spec-v" data-i18n="roca.spec1V">Impresa en 3D en PLA tono hueso mate</span>
-            </div>
-            <div>
-              <span class="spec-k" data-i18n="roca.spec2K">DISPONIBILIDAD</span>
-              <span class="spec-v" data-i18n="roca.spec2V">Reservas abiertas sin pago previo · 50 €</span>
-            </div>
-          </div>
-
-          <div class="editorial-actions">
-            <button
-              class="btn-ink"
-              data-lightbox="assets/images/roca-de-foc.webp"
-              data-caption-es="Roca de Foc · Lámpara impresa en 3D en PLA · Reserva abierta 50 €"
-              data-caption-en="Roca de Foc · 3D-printed PLA lamp · Open for reservations €50"
-              data-i18n="roca.cta"
-            >
-              Ver a pantalla completa ↗
-            </button>
-          </div>
+    <section
+      class="chapter chapter-archive"
+      id="act-archive"
+      aria-label="Más proyectos físicos"
+      data-i18n-aria-label="archive.ariaSection"
+    >
+      <div class="archive-shell">
+        <div class="archive-header">
+          <span class="mono-tag" data-i18n="archive.kicker">02 — 04 · MÁS PROYECTOS FÍSICOS</span>
         </div>
 
-        <div class="editorial-visual-col">
-          <figure
-            class="hero-gallery-print warm-aura"
-            data-parallax-media="0.06"
-            data-lightbox="assets/images/roca-de-foc.webp"
-            data-caption-es="Roca de Foc · Ambiente interior cálido (PLA impreso en 3D · 50 €)"
-            data-caption-en="Roca de Foc · Warm interior lighting (3D-printed PLA · €50)"
-          >
-            <img src="assets/images/roca-de-foc.webp" alt="Roca de Foc" loading="lazy" />
-          </figure>
+        <div class="editorial-accordion" id="physical-accordion">
+          <!-- 02 · ROCA DE FOC -->
+          <article class="accordion-item" id="act-roca" data-act="2">
+            <h2 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="accordion-trigger-roca"
+                aria-expanded="false"
+                aria-controls="accordion-panel-roca"
+              >
+                <span class="accordion-left">
+                  <span class="accordion-num">02</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Roca de Foc</span>
+                    <span class="accordion-summary" data-i18n="roca.summary">Iluminación escultórica · PLA 3D · 50 €</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="accordion-thumb" aria-hidden="true">
+                    <img src="assets/images/roca-de-foc.webp" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="accordion-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+            </h2>
+
+            <div
+              class="accordion-panel"
+              id="accordion-panel-roca"
+              role="region"
+              aria-labelledby="accordion-trigger-roca"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <div class="accordion-copy-col">
+                    <span class="mono-tag" data-i18n="roca.kicker">02 / LUZ ESCULPIDA · BAJO PEDIDO · 50 €</span>
+                    <p class="editorial-lead" data-i18n="roca.lead">
+                      Cinco pétalos orgánicos impresos en 3D en PLA que envuelven una esfera de luz cálida
+                      y proyectan sombras vivas sobre la arquitectura.
+                    </p>
+
+                    <div class="inline-specs">
+                      <div>
+                        <span class="spec-k" data-i18n="roca.spec1K">FABRICACIÓN</span>
+                        <span class="spec-v" data-i18n="roca.spec1V">Impresa en 3D en PLA tono hueso mate</span>
+                      </div>
+                      <div>
+                        <span class="spec-k" data-i18n="roca.spec2K">DISPONIBILIDAD</span>
+                        <span class="spec-v" data-i18n="roca.spec2V">Bajo pedido sin pago previo · 50 €</span>
+                      </div>
+                    </div>
+
+                    <div class="editorial-actions">
+                      <button
+                        type="button"
+                        class="btn-ink"
+                        data-open-reserve="roca"
+                        data-i18n="roca.ctaReserve"
+                      >
+                        Solicitar pieza (50 €)
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-outline-ink"
+                        data-lightbox="assets/images/roca-de-foc.webp"
+                        data-caption-es="Roca de Foc · Lámpara impresa en 3D en PLA · Reserva abierta 50 €"
+                        data-caption-en="Roca de Foc · 3D-printed PLA lamp · Open for reservations €50"
+                        data-i18n="roca.cta"
+                      >
+                        Ver a pantalla completa ↗
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="accordion-visual-col">
+                    <figure
+                      class="hero-gallery-print accordion-gallery-print warm-aura"
+                      data-lightbox="assets/images/roca-de-foc.webp"
+                      data-caption-es="Roca de Foc · Ambiente interior cálido (PLA impreso en 3D · 50 €)"
+                      data-caption-en="Roca de Foc · Warm interior lighting (3D-printed PLA · €50)"
+                    >
+                      <img src="assets/images/roca-de-foc.webp" alt="Roca de Foc" loading="lazy" />
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · BOLET LAMP -->
+          <article class="accordion-item" id="act-bolet" data-act="3">
+            <h2 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="accordion-trigger-bolet"
+                aria-expanded="false"
+                aria-controls="accordion-panel-bolet"
+              >
+                <span class="accordion-left">
+                  <span class="accordion-num">03</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Bolet Lamp</span>
+                    <span class="accordion-summary" data-i18n="bolet.summary">Biomaterial · Micelio</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="accordion-thumb" aria-hidden="true">
+                    <img src="assets/images/bolet-lamp.jpg" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="accordion-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+            </h2>
+
+            <div
+              class="accordion-panel"
+              id="accordion-panel-bolet"
+              role="region"
+              aria-labelledby="accordion-trigger-bolet"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <div class="accordion-copy-col">
+                    <span class="mono-tag" data-i18n="bolet.kicker">03 / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS</span>
+                    <p class="editorial-lead" data-i18n="bolet.lead">
+                      Lámpara circular 100% biodegradable cultivada en micelio orgánico dentro de moldes 3D a medida.
+                      Se enciende y regula pasando la mano, sin tocar el material.
+                    </p>
+
+                    <div class="inline-specs">
+                      <div>
+                        <span class="spec-k" data-i18n="bolet.spec1K">INTERACCIÓN</span>
+                        <span class="spec-v" data-i18n="bolet.spec1V">Sensor de proximidad sin contacto integrado</span>
+                      </div>
+                      <div>
+                        <span class="spec-k" data-i18n="bolet.spec2K">INGENIERÍA</span>
+                        <span class="spec-v" data-i18n="bolet.spec2V">Moldes 3D de densidad variable · encastres snap-fit</span>
+                      </div>
+                    </div>
+
+                    <div class="editorial-actions">
+                      <button
+                        type="button"
+                        class="btn-outline-ink"
+                        data-lightbox="assets/images/bolet-lamp.jpg"
+                        data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio y sensor sin contacto"
+                        data-caption-en="Bolet Lamp · Real photograph of mycelium prototype and contactless sensor"
+                        data-i18n="bolet.cta"
+                      >
+                        Ver fotografía real ↗
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="accordion-visual-col">
+                    <figure
+                      class="hero-gallery-print accordion-gallery-print warm-aura"
+                      data-lightbox="assets/images/bolet-lamp.jpg"
+                      data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio con sensor gestual"
+                      data-caption-en="Bolet Lamp · Real photograph of mycelium prototype with gesture sensor"
+                    >
+                      <img src="assets/images/bolet-lamp.jpg" alt="Bolet Lamp" loading="lazy" />
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · NAVAL SYSTEMS -->
+          <article class="accordion-item" id="act-naval" data-act="4">
+            <h2 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="accordion-trigger-naval"
+                aria-expanded="false"
+                aria-controls="accordion-panel-naval"
+              >
+                <span class="accordion-left">
+                  <span class="accordion-num">04</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title" data-i18n="naval.title">Sistemas navales</span>
+                    <span class="accordion-summary" data-i18n="naval.summary">+45 barcos · Bajo NDA</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="accordion-thumb" aria-hidden="true">
+                    <img src="assets/images/naval-vessel-nda.jpg" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="accordion-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+            </h2>
+
+            <div
+              class="accordion-panel"
+              id="accordion-panel-naval"
+              role="region"
+              aria-labelledby="accordion-trigger-naval"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <div class="accordion-copy-col">
+                    <span class="mono-tag" data-i18n="naval.kicker">04 / PRODUCCIÓN EN SERIE · +45 BARCOS · BAJO NDA</span>
+                    <p class="editorial-lead" data-i18n-html="naval.lead">
+                      <strong>Del CAD al astillero.</strong> Sistemas electromecánicos interiores, consolas y bastidores de electrónica
+                      en chapa marina 5083, diseñados y producidos en serie para más de 45 embarcaciones.
+                    </p>
+
+                    <div class="inline-specs">
+                      <div>
+                        <span class="spec-k" data-i18n="naval.spec1K">ESCALA</span>
+                        <span class="spec-v" data-i18n="naval.spec1V">+45 barcos · +600 componentes</span>
+                      </div>
+                      <div>
+                        <span class="spec-k" data-i18n="naval.spec2K">CADENA DE SUMINISTRO</span>
+                        <span class="spec-v" data-i18n="naval.spec2V">CNC, corte láser y soldadura TIG · control de calidad en taller</span>
+                      </div>
+                    </div>
+
+                    <div class="editorial-thumbs editorial-thumbs-3">
+                      <figure
+                        class="thumb-item"
+                        data-lightbox="assets/images/naval-bridge-nda.jpg"
+                        data-caption-es="Puente de mando · Interior electromecánico (imagen representativa · NDA)"
+                        data-caption-en="Bridge · Electromechanical interior (representative visual · NDA)"
+                      >
+                        <img src="assets/images/naval-bridge-nda.jpg" alt="Puente naval" loading="lazy" />
+                        <figcaption data-i18n="naval.thumb1">Puente ↗</figcaption>
+                      </figure>
+                      <figure
+                        class="thumb-item"
+                        data-lightbox="assets/images/naval-electronics-rack-nda.jpg"
+                        data-caption-es="Bastidor de electrónica en chapa marina 5083 (imagen representativa · NDA)"
+                        data-caption-en="Electronics rack in marine 5083 sheet metal (representative visual · NDA)"
+                      >
+                        <img src="assets/images/naval-electronics-rack-nda.jpg" alt="Rack electrónico" loading="lazy" />
+                        <figcaption data-i18n="naval.thumb2">Electrónica ↗</figcaption>
+                      </figure>
+                      <figure
+                        class="thumb-item"
+                        data-lightbox="assets/images/naval-battery-bay-nda.jpg"
+                        data-caption-es="Bodega de baterías bajo cubierta (imagen representativa · NDA)"
+                        data-caption-en="Under-deck battery bay (representative visual · NDA)"
+                      >
+                        <img src="assets/images/naval-battery-bay-nda.jpg" alt="Bodega de baterías" loading="lazy" />
+                        <figcaption data-i18n="naval.thumb3">Baterías ↗</figcaption>
+                      </figure>
+                    </div>
+
+                    <p class="nda-note" data-i18n="naval.nda">Imágenes representativas: las fotografías, planos e identidad del cliente están protegidos por NDA.</p>
+                  </div>
+
+                  <div class="accordion-visual-col">
+                    <figure
+                      class="hero-gallery-print accordion-gallery-print"
+                      data-lightbox="assets/images/naval-vessel-nda.jpg"
+                      data-caption-es="Embarcación de alta velocidad (imagen representativa · NDA)"
+                      data-caption-en="High-speed vessel (representative visual · NDA)"
+                    >
+                      <img src="assets/images/naval-vessel-nda.jpg" alt="Embarcación" loading="lazy" />
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         CHAPTER 3 · BOLET LAMP — MATERIA VIVA
+         CHAPTER 4.2 · SERIE SAGRADA FAMÍLIA — RECORRIDO HORIZONTAL
          ========================================================= -->
-    <section class="chapter chapter-editorial layout-split" id="act-bolet" data-act="3">
-      <div class="editorial-shell">
-        <div class="editorial-copy-col">
-          <span class="mono-tag" data-i18n="bolet.kicker">03 / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS</span>
-          <h2 class="chapter-title">Bolet Lamp</h2>
-          <p class="editorial-lead" data-i18n="bolet.lead">
-            Lámpara circular 100% biodegradable cultivada en micelio orgánico dentro de moldes 3D a medida.
-            Se enciende y regula pasando la mano, sin tocar el material.
+    <section
+      class="chapter chapter-collection"
+      id="act-collection"
+      aria-label="Colección inspirada en la Sagrada Família"
+      data-i18n-aria-label="collection.ariaSection"
+    >
+      <div class="collection-sticky">
+        <div class="collection-header">
+          <div class="collection-heading">
+            <span class="mono-tag" data-i18n="collection.kicker">SERIE INSPIRADA EN GAUDÍ · COLECCIÓN EN DESARROLLO</span>
+            <h2 class="collection-title" data-i18n-html="collection.title">Serie <em>Sagrada Família</em></h2>
+            <p class="collection-lead" data-i18n="collection.lead">
+              Diseño propio de Francesc Sandalinas inspirado en la arquitectura de Gaudí y la Sagrada Família.
+            </p>
+          </div>
+          <span class="mono-tag collection-hint" data-i18n="collection.hint">Desliza para recorrer →</span>
+        </div>
+
+        <div class="collection-stage-wrap">
+          <button
+            type="button"
+            class="reel-nav-btn reel-nav-prev"
+            id="collection-prev"
+            aria-label="Anterior"
+            data-i18n-aria-label="reel.prev"
+            disabled
+          >←</button>
+          <div class="collection-stage" id="collection-stage">
+            <div
+              class="collection-track"
+              id="collection-track"
+              role="list"
+              aria-label="Piezas de la colección"
+              data-i18n-aria-label="collection.ariaTrack"
+            ></div>
+          </div>
+          <button
+            type="button"
+            class="reel-nav-btn reel-nav-next"
+            id="collection-next"
+            aria-label="Siguiente"
+            data-i18n-aria-label="reel.next"
+          >→</button>
+        </div>
+
+        <div class="collection-footer">
+          <div class="collection-progress-wrap" aria-hidden="true">
+            <div class="collection-progress-track">
+              <div class="collection-progress-fill" id="collection-progress-fill"></div>
+            </div>
+            <span class="mono-tag collection-counter" id="collection-counter">01 / 04</span>
+          </div>
+          <p class="nda-note collection-note" data-i18n="collection.note">
+            Colección independiente no oficial. Imágenes de render de diseño propio.
           </p>
-
-          <div class="inline-specs">
-            <div>
-              <span class="spec-k" data-i18n="bolet.spec1K">INTERACCIÓN</span>
-              <span class="spec-v" data-i18n="bolet.spec1V">Sensor de proximidad sin contacto integrado</span>
-            </div>
-            <div>
-              <span class="spec-k" data-i18n="bolet.spec2K">INGENIERÍA</span>
-              <span class="spec-v" data-i18n="bolet.spec2V">Moldes 3D de densidad variable · encastres snap-fit</span>
-            </div>
-          </div>
-
-          <div class="editorial-actions">
-            <button
-              class="btn-outline-ink"
-              data-lightbox="assets/images/bolet-lamp.jpg"
-              data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio y sensor sin contacto"
-              data-caption-en="Bolet Lamp · Real photograph of mycelium prototype and contactless sensor"
-              data-i18n="bolet.cta"
-            >
-              Ver fotografía real ↗
-            </button>
-          </div>
-        </div>
-
-        <div class="editorial-visual-col">
-          <figure
-            class="hero-gallery-print warm-aura"
-            data-parallax-media="0.06"
-            data-lightbox="assets/images/bolet-lamp.jpg"
-            data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio con sensor gestual"
-            data-caption-en="Bolet Lamp · Real photograph of mycelium prototype with gesture sensor"
-          >
-            <img src="assets/images/bolet-lamp.jpg" alt="Bolet Lamp" loading="lazy" />
-          </figure>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- =========================================================
-         CHAPTER 4 · NAVAL — INGENIERÍA EN SERIE (BAJO NDA)
-         ========================================================= -->
-    <section class="chapter chapter-editorial layout-split is-reversed" id="act-naval" data-act="4">
-      <div class="editorial-shell">
-        <div class="editorial-copy-col">
-          <span class="mono-tag" data-i18n="naval.kicker">04 / PRODUCCIÓN EN SERIE · +45 BARCOS · BAJO NDA</span>
-          <h2 class="chapter-title" data-i18n="naval.title">Sistemas navales</h2>
-          <p class="editorial-lead" data-i18n-html="naval.lead">
-            <strong>Del CAD al astillero.</strong> Sistemas electromecánicos interiores, consolas y bastidores de electrónica
-            en chapa marina 5083, diseñados y producidos en serie para más de 45 embarcaciones.
-          </p>
-
-          <div class="inline-specs">
-            <div>
-              <span class="spec-k" data-i18n="naval.spec1K">ESCALA</span>
-              <span class="spec-v" data-i18n="naval.spec1V">+45 barcos · +600 componentes</span>
-            </div>
-            <div>
-              <span class="spec-k" data-i18n="naval.spec2K">CADENA DE SUMINISTRO</span>
-              <span class="spec-v" data-i18n="naval.spec2V">CNC, corte láser y soldadura TIG · control de calidad en taller</span>
-            </div>
-          </div>
-
-          <div class="editorial-thumbs editorial-thumbs-3">
-            <figure
-              class="thumb-item"
-              data-lightbox="assets/images/naval-bridge-nda.jpg"
-              data-caption-es="Puente de mando · Interior electromecánico (imagen representativa · NDA)"
-              data-caption-en="Bridge · Electromechanical interior (representative visual · NDA)"
-            >
-              <img src="assets/images/naval-bridge-nda.jpg" alt="Puente naval" loading="lazy" />
-              <figcaption data-i18n="naval.thumb1">Puente ↗</figcaption>
-            </figure>
-            <figure
-              class="thumb-item"
-              data-lightbox="assets/images/naval-electronics-rack-nda.jpg"
-              data-caption-es="Bastidor de electrónica en chapa marina 5083 (imagen representativa · NDA)"
-              data-caption-en="Electronics rack in marine 5083 sheet metal (representative visual · NDA)"
-            >
-              <img src="assets/images/naval-electronics-rack-nda.jpg" alt="Rack electrónico" loading="lazy" />
-              <figcaption data-i18n="naval.thumb2">Electrónica ↗</figcaption>
-            </figure>
-            <figure
-              class="thumb-item"
-              data-lightbox="assets/images/naval-battery-bay-nda.jpg"
-              data-caption-es="Bodega de baterías bajo cubierta (imagen representativa · NDA)"
-              data-caption-en="Under-deck battery bay (representative visual · NDA)"
-            >
-              <img src="assets/images/naval-battery-bay-nda.jpg" alt="Bodega de baterías" loading="lazy" />
-              <figcaption data-i18n="naval.thumb3">Baterías ↗</figcaption>
-            </figure>
-          </div>
-
-          <p class="nda-note" data-i18n="naval.nda">Imágenes representativas: las fotografías, planos e identidad del cliente están protegidos por NDA.</p>
-        </div>
-
-        <div class="editorial-visual-col">
-          <figure
-            class="hero-gallery-print"
-            data-parallax-media="0.06"
-            data-lightbox="assets/images/naval-vessel-nda.jpg"
-            data-caption-es="Embarcación de alta velocidad (imagen representativa · NDA)"
-            data-caption-en="High-speed vessel (representative visual · NDA)"
-          >
-            <img src="assets/images/naval-vessel-nda.jpg" alt="Embarcación" loading="lazy" />
-          </figure>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         CHAPTER 3.5 · EL GIRO (A → Z) — LA MITAD OSCURA INUNDA LA PANTALLA
+         CHAPTER 4.5 · EL GIRO (A → Z) — LA MITAD OSCURA INUNDA LA PANTALLA
          ========================================================= -->
     <section class="chapter chapter-eclipse" id="act-eclipse" data-act="4.5">
       <div class="eclipse-statement">
@@ -362,7 +586,7 @@
          CHAPTER 4 · ESPACIO OSCURO — SOFTWARE & IA (PROMETEOS + APPS)
          ========================================================= -->
     <section class="chapter chapter-software" id="act-software" data-act="5">
-      <!-- PROMETEOS MONOLITH CARD (AT TOP OF SOFTWARE & AI) -->
+      <!-- PROMETEOS & LOCALIDE MONOLITH CARD (AT TOP OF SOFTWARE & AI) -->
       <div class="prometeos-monolith prometeos-in-dark" id="act-prometeos">
         <div class="prometeos-top-row">
           <div class="prometeos-logo-wrap">
@@ -372,204 +596,222 @@
           <div class="prometeos-hero-copy">
             <div class="prometeos-badges">
               <span class="promo-pill" data-i18n="prometeos.badge1">CÓMO CREO TODO ESTO</span>
-              <span class="promo-pill promo-pill-subtle" data-i18n="prometeos.badge2">SISTEMA MULTI-AGENTE</span>
+              <span class="promo-pill promo-pill-subtle" data-i18n="prometeos.badge2">SISTEMA PROPIO</span>
             </div>
-            <h2 class="prometeos-title" data-i18n-html="prometeos.title">Creado con <em>prometeOS</em></h2>
+            <div class="prometeos-heading">
+              <h2 class="prometeos-title" data-i18n-html="prometeos.title">Creado con <em>prometeOS</em></h2>
+              <p class="prometeos-subtitle" data-i18n-html="prometeos.subtitle">y operado desde <span>localIDE</span></p>
+            </div>
             <p class="prometeos-lead" data-i18n-html="prometeos.lead">
-              Un creador. Un equipo entero de IA especializada. <strong>prometeOS</strong> es nuestro sistema operativo multi-agente
-              con especialistas dedicados a diseño industrial, software, QA y marketing — creado para materializar cualquier idea,
-              automatizar trabajo real y aprender de cada decisión tuya.
+              Una sola persona, la capacidad de un estudio completo. <strong>prometeOS</strong> es el sistema operativo de IA
+              donde viven el oficio, las reglas y la memoria de cada proyecto; <strong>localIDE</strong> es la aplicación donde
+              se opera todo en local y desde el móvil, sin código a la vista y sin atarse a un único modelo.
             </p>
             <div class="prometeos-cta-row">
-              <a href="mailto:azdisseny.sl@gmail.com?subject=prometeOS%20%E2%80%94%20Demo" class="btn-light" data-i18n="prometeos.cta1">Descubrir prometeOS ↗</a>
-              <button class="btn-ghost-dark" data-scroll-to="#app-medixi" type="button" data-i18n="prometeos.cta2">Explorar las apps ↓</button>
+              <button type="button" class="btn-light" data-open-contact="demo" data-i18n="prometeos.cta1">Solicitar demo ↗</button>
+              <button class="btn-ghost-dark" data-scroll-to="#app-showcase" type="button" data-i18n="prometeos.cta2">Explorar las apps ↓</button>
             </div>
           </div>
         </div>
 
-        <div class="knowledge-layers">
-          <div class="layer-item">
-            <span class="mono-tag" data-i18n="prometeos.l1Tag">01 · CEREBRO</span>
-            <h4 data-i18n="prometeos.l1Title">Oficio reutilizable</h4>
-            <p data-i18n="prometeos.l1Desc">Agentes especialistas (CAD, software, diseño, QA, marketing) y leyes de ingeniería reutilizables en cualquier proyecto.</p>
-          </div>
-          <div class="layer-item">
-            <span class="mono-tag" data-i18n="prometeos.l2Tag">02 · EMPRESA</span>
-            <h4 data-i18n="prometeos.l2Title">Memoria de marca</h4>
-            <p data-i18n="prometeos.l2Desc">Tu identidad, estándares visuales, hechos globales y preferencias propias — siempre separados de las reglas genéricas.</p>
-          </div>
-          <div class="layer-item">
-            <span class="mono-tag" data-i18n="prometeos.l3Tag">03 · PROYECTOS</span>
-            <h4 data-i18n="prometeos.l3Title">Estado vivo aislado</h4>
-            <p data-i18n="prometeos.l3Desc">Cada producto mantiene su propio estado vivo, código fuente y entregables para que nada se mezcle ni se pierda.</p>
-          </div>
-          <div class="layer-item">
-            <span class="mono-tag" data-i18n="prometeos.l4Tag">04 · APRENDIZAJE</span>
-            <h4 data-i18n="prometeos.l4Title">Aprende de ti</h4>
-            <p data-i18n="prometeos.l4Desc">Cada corrección se propone y aprueba por capa (Global → Sala → Agente → Proyecto), evolucionando contigo bajo control.</p>
-          </div>
+        <div class="prometeos-duo">
+          <article class="prometeos-piece">
+            <div class="prometeos-piece-head">
+              <span class="mono-tag" data-i18n="prometeos.p1Tag">01 · PROMETEOS</span>
+              <h3 data-i18n="prometeos.p1Title">El cerebro y las reglas</h3>
+            </div>
+            <p class="prometeos-piece-desc" data-i18n="prometeos.p1Desc">
+              Separa el saber hacer reutilizable, la identidad de marca y cada proyecto en su propio espacio aislado.
+              Un arnés de seguridad protege tus secretos y limita cada agente a su función.
+            </p>
+            <ul class="prometeos-points">
+              <li data-i18n="prometeos.p1B1">Memoria en 4 capas (aprende solo lo que apruebas)</li>
+              <li data-i18n="prometeos.p1B2">Proyectos aislados con estado vivo</li>
+              <li data-i18n="prometeos.p1B3">Panel de control y seguimiento</li>
+            </ul>
+          </article>
+
+          <article class="prometeos-piece">
+            <div class="prometeos-piece-head">
+              <span class="mono-tag" data-i18n="prometeos.p2Tag">02 · LOCALIDE</span>
+              <h3 data-i18n="prometeos.p2Title">La app para operar</h3>
+            </div>
+            <p class="prometeos-piece-desc" data-i18n="prometeos.p2Desc">
+              El espacio de trabajo diario en tu ordenador y en el móvil (Android). Conversación directa con el
+              responsable de cada proyecto o con cualquier especialista, cero código en pantalla.
+            </p>
+            <ul class="prometeos-points">
+              <li data-i18n="prometeos.p2B1">Multimodelo y agnóstico (Gemini, Claude, OpenAI, DeepSeek, Ollama…)</li>
+              <li data-i18n="prometeos.p2B2">Aprobación de plan antes de actuar</li>
+              <li data-i18n="prometeos.p2B3">Claves guardadas solo en tu ordenador</li>
+            </ul>
+          </article>
         </div>
 
-        <div class="floating-stage stage-prometeos">
-          <figure
-            class="float-card depth-1"
-            data-parallax="0.04"
-            data-lightbox="assets/images/prometeos-01.png"
-            data-caption-es="prometeOS · Arquitectura y organigrama operativo"
-            data-caption-en="prometeOS · Operational architecture and agent org chart"
-          >
-            <img src="assets/images/prometeos-01.png" alt="prometeOS" loading="lazy" />
-          </figure>
-          <figure
-            class="float-card depth-2"
-            data-parallax="-0.04"
-            data-lightbox="assets/images/prometeos-02.webp"
-            data-caption-es="prometeOS · Cascada de mando y trazabilidad"
-            data-caption-en="prometeOS · Chain of command and traceability"
-          >
-            <img src="assets/images/prometeos-02.webp" alt="prometeOS" loading="lazy" />
-          </figure>
-          <figure
-            class="float-card depth-3"
-            data-parallax="0.04"
-            data-lightbox="assets/images/prometeos-03.png"
-            data-caption-es="prometeOS · Panel de control multi-agente"
-            data-caption-en="prometeOS · Multi-agent control panel"
-          >
-            <img src="assets/images/prometeos-03.png" alt="prometeOS" loading="lazy" />
-          </figure>
-        </div>
-      </div>
-
-      <!-- APP 1: MEDIXI -->
-      <div class="app-beat" id="app-medixi">
-        <div class="app-beat-info">
-          <span class="mono-tag" data-i18n="medixi.kicker">01 · YA EN APP STORE · BARCELONA</span>
-          <h3>mediXI</h3>
-          <p class="editorial-lead" data-i18n="medixi.lead">
-            Encuentra a tu gente en el mundo real. Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona
-            — Creators, Strategy, Design, Tech and AI — con check-in, muro social y chat directo.
-          </p>
-          <ul class="app-pills">
-            <li data-i18n="medixi.p1">Disponible en iOS</li>
-            <li data-i18n="medixi.p2">Mapa en vivo</li>
-            <li data-i18n="medixi.p3">4 Gremios</li>
-            <li data-i18n="medixi.p4">Conexiones reales</li>
-          </ul>
-          <div class="app-cta-row">
-            <a href="https://apps.apple.com/es/app/medixi/id6835656313" target="_blank" rel="noopener noreferrer" class="btn-light" data-i18n="medixi.cta">
-              Descargar en App Store ↗
-            </a>
+        <div class="prometeos-flow" role="region" aria-label="Flujo de trabajo" data-i18n-aria-label="prometeos.flowAria">
+          <div class="prometeos-flow-head">
+            <span class="mono-tag" data-i18n="prometeos.flowKicker">FLUJO DE TRABAJO · BAJO EL ARNÉS DE SEGURIDAD</span>
           </div>
+          <ol class="prometeos-flow-steps">
+            <li class="prometeos-step">
+              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f1Tag">01 · PETICIÓN</span>
+              <h4 data-i18n="prometeos.f1Title">Tu objetivo</h4>
+              <p data-i18n="prometeos.f1Desc">Defines qué necesitas en lenguaje natural, desde el ordenador o el móvil.</p>
+            </li>
+            <li class="prometeos-step">
+              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f2Tag">02 · PLAN</span>
+              <h4 data-i18n="prometeos.f2Title">Aprobación humana</h4>
+              <p data-i18n="prometeos.f2Desc">El responsable propone los pasos. Nada se ejecuta hasta que das luz verde.</p>
+            </li>
+            <li class="prometeos-step">
+              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f3Tag">03 · EJECUCIÓN</span>
+              <h4 data-i18n="prometeos.f3Title">Especialistas aislados</h4>
+              <p data-i18n="prometeos.f3Desc">Cada especialista trabaja solo en su proyecto, con reglas claras y permisos limitados.</p>
+            </li>
+            <li class="prometeos-step">
+              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f4Tag">04 · ENTREGABLE</span>
+              <h4 data-i18n="prometeos.f4Title">Listo y trazable</h4>
+              <p data-i18n="prometeos.f4Desc">Resultado revisado, guardado en su sitio y con el estado del proyecto al día.</p>
+            </li>
+          </ol>
         </div>
-        <div class="floating-stage stage-solo">
-          <figure
-            class="float-card depth-1"
-            data-parallax="0.06"
-            data-lightbox="assets/images/medixi-01.webp"
-            data-caption-es="mediXI · Mapa en vivo de cafeterías por gremio en Barcelona (Disponible en App Store)"
-            data-caption-en="mediXI · Live map of curated guild cafés in Barcelona (Available on App Store)"
-          >
-            <img src="assets/images/medixi-01.webp" alt="mediXI" loading="lazy" />
-          </figure>
-        </div>
-      </div>
 
-      <!-- APP 2: MENIR -->
-      <div class="app-beat is-reversed">
-        <div class="app-beat-info">
-          <span class="mono-tag" data-i18n="menir.kicker">02 · ENFOQUE · BLOQUEADOR DE APPS</span>
-          <h3>Menir</h3>
-          <p class="editorial-lead" data-i18n="menir.lead">
-            Frena el scroll automático al instante. Tres micro-retos mentales antes de abrir tus apps más adictivas, 100% privado.
-          </p>
-          <ul class="app-pills">
-            <li data-i18n="menir.p1">Pausa consciente</li>
-            <li data-i18n="menir.p2">Retos a medida</li>
-            <li data-i18n="menir.p3">100% Privada</li>
-          </ul>
-          <div class="app-cta-row">
-            <a
-              href="https://apps.apple.com/es/app/menir-bloqueador-de-apps/id6831104861"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-light"
-              data-i18n="menir.cta"
+        <div class="prometeos-viewer" id="prometeos-viewer">
+          <div
+            class="prometeos-tabs"
+            role="tablist"
+            aria-label="Vistas de localIDE"
+            data-i18n-aria-label="prometeos.tabsAria"
+          >
+            <button
+              type="button"
+              class="prometeos-tab is-active"
+              role="tab"
+              id="prometeos-tab-agentes"
+              aria-selected="true"
+              aria-controls="prometeos-panel"
+              data-shot="agentes"
+              data-src="assets/images/localide-agentes.webp"
+              data-i18n="prometeos.tab1"
             >
-              Descargar en App Store ↗
-            </a>
+              01 · Agentes
+            </button>
+            <button
+              type="button"
+              class="prometeos-tab"
+              role="tab"
+              id="prometeos-tab-modelos"
+              aria-selected="false"
+              aria-controls="prometeos-panel"
+              data-shot="modelos"
+              data-src="assets/images/localide-modelos.webp"
+              data-i18n="prometeos.tab2"
+            >
+              02 · Multimodelo
+            </button>
+            <button
+              type="button"
+              class="prometeos-tab"
+              role="tab"
+              id="prometeos-tab-estado"
+              aria-selected="false"
+              aria-controls="prometeos-panel"
+              data-shot="estado"
+              data-src="assets/images/localide-estado.webp"
+              data-i18n="prometeos.tab3"
+            >
+              03 · Estado vivo
+            </button>
           </div>
-        </div>
-        <div class="floating-stage stage-phones">
-          <figure class="float-card depth-1" data-parallax="0.07" data-lightbox="assets/images/menir-01.webp" data-caption-es="Menir · Panel principal y control de atención" data-caption-en="Menir · Main dashboard and attention control">
-            <img src="assets/images/menir-01.webp" alt="Menir" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-2" data-parallax="-0.06" data-lightbox="assets/images/menir-02.png" data-caption-es="Menir · Micro-reto mental antes de abrir apps" data-caption-en="Menir · Quick mental math challenge before opening apps">
-            <img src="assets/images/menir-02.png" alt="Menir" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-3" data-parallax="0.09" data-lightbox="assets/images/menir-03.webp" data-caption-es="Menir · Dificultad adaptable" data-caption-en="Menir · Customizable difficulty">
-            <img src="assets/images/menir-03.webp" alt="Menir" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-4" data-parallax="-0.05" data-lightbox="assets/images/menir-04.webp" data-caption-es="Menir · Selección de apps protegidas" data-caption-en="Menir · Guarded apps selection">
-            <img src="assets/images/menir-04.webp" alt="Menir" loading="lazy" />
+
+          <figure
+            class="prometeos-shot prometeos-shot-featured"
+            id="prometeos-panel"
+            role="tabpanel"
+            aria-labelledby="prometeos-tab-agentes"
+            data-lightbox="assets/images/localide-agentes.webp"
+            data-caption-es="localIDE · Vista de proyecto con chat directo y equipo de especialistas"
+            data-caption-en="localIDE · Project view with direct chat and specialist team"
+          >
+            <div class="prometeos-shot-bar" aria-hidden="true">
+              <span class="prometeos-shot-dots"><i></i><i></i><i></i></span>
+              <span class="prometeos-shot-label" id="prometeos-shot-label" data-i18n="prometeos.s1Label">LOCALIDE · PROYECTO Y ESPECIALISTAS</span>
+              <span class="prometeos-shot-expand" data-i18n="prometeos.expand">Ampliar ↗</span>
+            </div>
+            <div class="prometeos-shot-media">
+              <img
+                id="prometeos-shot-img"
+                src="assets/images/localide-agentes.webp"
+                alt="localIDE — vista de proyecto y equipo de especialistas"
+                width="1024"
+                height="591"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="prometeos-shot-caption" id="prometeos-shot-caption" data-i18n="prometeos.s1Cap">
+              Conversación directa con el responsable del proyecto y acceso inmediato a cada especialista.
+            </figcaption>
           </figure>
         </div>
       </div>
 
-      <!-- APP 3: MATINIUM -->
-      <div class="app-beat">
-        <div class="app-beat-info">
-          <span class="mono-tag" data-i18n="matinium.kicker">03 · RITUAL DIARIO · BIENESTAR</span>
-          <h3>Matinium</h3>
-          <p class="editorial-lead" data-i18n="matinium.lead">
-            Empieza el día con claridad y ciérralo en silencio. Diseño circadiano y recorrido guiado de 12 semanas sin rachas ni ruido.
-          </p>
-          <ul class="app-pills">
-            <li data-i18n="matinium.p1">Ritmo circadiano</li>
-            <li data-i18n="matinium.p2">12 semanas</li>
-            <li data-i18n="matinium.p3">Offline privado</li>
-          </ul>
-        </div>
-        <div class="floating-stage stage-wide">
-          <figure class="float-card depth-1" data-parallax="0.07" data-lightbox="assets/images/matinium-hero.webp" data-caption-es="Matinium · Del amanecer al descanso" data-caption-en="Matinium · Morning to night circadian flow">
-            <img src="assets/images/matinium-hero.webp" alt="Matinium" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-2" data-parallax="-0.06" data-lightbox="assets/images/matinium-02.png" data-caption-es="Matinium · Tres prioridades claras cada mañana" data-caption-en="Matinium · Three clear daily priorities every morning">
-            <img src="assets/images/matinium-02.png" alt="Matinium" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-3" data-parallax="0.06" data-lightbox="assets/images/matinium-03.png" data-caption-es="Matinium · Cierre nocturno en negro puro" data-caption-en="Matinium · Pure black evening wind-down">
-            <img src="assets/images/matinium-03.png" alt="Matinium" loading="lazy" />
-          </figure>
-        </div>
-      </div>
+      <!-- ESCAPARATE DE APPS PROPIAS (RECORRIDO HORIZONTAL 3D EN NEGRO) -->
+      <div
+        class="chapter-collection is-dark app-collection"
+        id="app-showcase"
+        aria-label="Aplicaciones propias"
+        data-i18n-aria-label="apps.tabsAria"
+      >
+        <div class="collection-sticky">
+          <div class="collection-header">
+            <div class="collection-heading">
+              <span class="mono-tag" data-i18n="apps.kicker">APPS PROPIAS · DISEÑO Y DESARROLLO</span>
+              <h2 class="collection-title" data-i18n-html="apps.reelTitle">Apps <em>propias</em></h2>
+              <p class="collection-lead" data-i18n="apps.reelLead">
+                Herramientas móviles diseñadas y programadas en casa para proteger la atención, ordenar el día y conectar en el mundo real.
+              </p>
+            </div>
+            <span class="mono-tag collection-hint" data-i18n="collection.hint">Desliza para recorrer →</span>
+          </div>
 
-      <!-- APP 4: PRODUCTY -->
-      <div class="app-beat is-reversed">
-        <div class="app-beat-info">
-          <span class="mono-tag" data-i18n="producty.kicker">04 · ENFOQUE PROFUNDO · EJECUCIÓN</span>
-          <h3>Producty</h3>
-          <p class="editorial-lead" data-i18n="producty.lead">
-            Convierte grandes objetivos en 6 fases ejecutables, entra en modo búnker sin distracciones y mide cada minuto real.
-          </p>
-          <ul class="app-pills">
-            <li data-i18n="producty.p1">Plan en 6 fases</li>
-            <li data-i18n="producty.p2">Modo búnker</li>
-            <li data-i18n="producty.p3">Telemetría real</li>
-          </ul>
-        </div>
-        <div class="floating-stage stage-phones">
-          <figure class="float-card depth-1" data-parallax="0.07" data-lightbox="assets/images/producty-01.webp" data-caption-es="Producty · Modo Búnker sin distracciones" data-caption-en="Producty · Distraction-free Bunker Mode">
-            <img src="assets/images/producty-01.webp" alt="Producty" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-2" data-parallax="-0.06" data-lightbox="assets/images/producty-02.webp" data-caption-es="Producty · Desglose en 6 fases" data-caption-en="Producty · 6-phase executable roadmap">
-            <img src="assets/images/producty-02.webp" alt="Producty" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-3" data-parallax="0.08" data-lightbox="assets/images/producty-03.webp" data-caption-es="Producty · Compromiso de sesión" data-caption-en="Producty · Deep focus session lock">
-            <img src="assets/images/producty-03.webp" alt="Producty" loading="lazy" />
-          </figure>
-          <figure class="float-card depth-4" data-parallax="-0.06" data-lightbox="assets/images/producty-04.webp" data-caption-es="Producty · Medición real del tiempo" data-caption-en="Producty · Real time telemetry">
-            <img src="assets/images/producty-04.webp" alt="Producty" loading="lazy" />
-          </figure>
+          <div class="collection-stage-wrap">
+            <button
+              type="button"
+              class="reel-nav-btn reel-nav-prev"
+              id="apps-prev"
+              aria-label="Anterior"
+              data-i18n-aria-label="reel.prev"
+              disabled
+            >←</button>
+            <div class="collection-stage" id="apps-stage">
+              <div
+                class="collection-track"
+                id="apps-track"
+                role="list"
+                aria-label="Aplicaciones propias"
+                data-i18n-aria-label="apps.tabsAria"
+              ></div>
+            </div>
+            <button
+              type="button"
+              class="reel-nav-btn reel-nav-next"
+              id="apps-next"
+              aria-label="Siguiente"
+              data-i18n-aria-label="reel.next"
+            >→</button>
+          </div>
+
+          <div class="collection-footer">
+            <div class="collection-progress-wrap" aria-hidden="true">
+              <div class="collection-progress-track">
+                <div class="collection-progress-fill" id="apps-progress-fill"></div>
+              </div>
+              <span class="mono-tag collection-counter" id="apps-counter">01 / 04</span>
+            </div>
+            <p class="nda-note collection-note" data-i18n="apps.reelNote">
+              Pulsa cualquier pantalla para verla en grande o descarga directamente en App Store.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -578,15 +820,25 @@
         <span class="mono-tag">A-Z DISSENY, SL · BARCELONA</span>
         <h2 data-i18n-html="outro.title">Traes la idea.<br /><em>La hacemos realidad.</em></h2>
         <div class="outro-actions">
-          <a href="mailto:azdisseny.sl@gmail.com" class="btn-light">azdisseny.sl@gmail.com ↗</a>
+          <button type="button" class="btn-light" data-open-contact="proyecto" data-i18n="nav.cta">
+            Iniciar proyecto ↗
+          </button>
           <button class="btn-ghost-dark" data-scroll-to="#act-hero" type="button" data-i18n="outro.back">
             Volver al origen ↑
           </button>
         </div>
+        <div class="contact-direct-row" aria-label="Contacto directo">
+          <a href="mailto:azdisseny.sl@gmail.com">azdisseny.sl@gmail.com</a>
+          <span aria-hidden="true">·</span>
+          <a href="tel:+34626497263">+34 626 497 263</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://wa.me/34626497263" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
         <nav class="legal-links" aria-label="Legal">
-          <button type="button" data-open-legal="aviso" data-i18n="legal.aviso">Aviso legal</button>
-          <button type="button" data-open-legal="privacidad" data-i18n="legal.privacidad">Privacidad</button>
-          <button type="button" data-open-legal="cookies" data-i18n="legal.cookies">Cookies</button>
+          <a href="aviso-legal.html" data-i18n="legal.aviso">Aviso legal</a>
+          <a href="privacidad.html" data-i18n="legal.privacidad">Privacidad</a>
+          <a href="cookies.html" data-i18n="legal.cookies">Cookies</a>
+          <a href="condiciones-venta.html" data-i18n="legal.venta">Condiciones de venta</a>
         </nav>
       </footer>
     </section>
@@ -598,7 +850,178 @@
     <figure class="lightbox-figure">
       <img id="lightbox-img" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
+      <div class="lightbox-actions" id="lightbox-actions" hidden>
+        <button
+          type="button"
+          class="btn-light lightbox-btn"
+          id="open-reserve-columna"
+          data-i18n="columna.ctaReserve"
+        >
+          Solicitar pieza (8 €)
+        </button>
+        <a
+          class="btn-light lightbox-btn"
+          id="lightbox-appstore-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+          data-i18n="medixi.cta"
+        >
+          Descargar en App Store ↗
+        </a>
+        <a
+          class="btn-ghost-dark lightbox-btn is-disabled"
+          id="columna-makerworld-link"
+          aria-disabled="true"
+          tabindex="-1"
+          data-i18n="columna.ctaMakerworldSoon"
+        >
+          MakerWorld (próximamente)
+        </a>
+      </div>
     </figure>
+  </div>
+
+  <!-- Reserve modal (Lapicero Columna) -->
+  <div class="legal-modal reserve-modal" id="reserve-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reserve-title">
+    <div class="legal-panel reserve-panel">
+      <button class="lightbox-close" id="reserve-close" type="button" aria-label="Close">✕</button>
+      <span class="mono-tag reserve-eyebrow" id="reserve-eyebrow">AZ-DISSENY · 8 €</span>
+      <h3 id="reserve-title" data-i18n="reserve.title">Solicitar Lapicero Columna</h3>
+      <p class="reserve-sub" data-i18n="reserve.sub">
+        Precio orientativo con IVA (21%) incluido · envío aparte según código postal. Sin cobro online: te escribiremos por WhatsApp para confirmar envío y plazo.
+      </p>
+
+      <form class="reserve-form" id="reserve-form">
+        <div class="reserve-field">
+          <label for="reserve-name" data-i18n="reserve.name">Nombre</label>
+          <input id="reserve-name" name="nombre" type="text" autocomplete="name" maxlength="120" required />
+        </div>
+
+        <div class="reserve-row">
+          <div class="reserve-field">
+            <label for="reserve-email" data-i18n="reserve.email">Correo electrónico</label>
+            <input id="reserve-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+          </div>
+          <div class="reserve-field reserve-field-qty">
+            <label for="reserve-qty" data-i18n="reserve.qty">Cantidad</label>
+            <input id="reserve-qty" name="cantidad" type="number" min="1" max="99" value="1" required />
+          </div>
+        </div>
+
+        <div class="reserve-field">
+          <label for="reserve-address" data-i18n="reserve.address">Dirección de envío</label>
+          <input id="reserve-address" name="direccion_envio" type="text" autocomplete="street-address" maxlength="240" data-i18n-placeholder="reserve.addressPh" placeholder="Calle, número, piso y puerta" required />
+        </div>
+
+        <div class="reserve-row-even">
+          <div class="reserve-field">
+            <label for="reserve-location" data-i18n="reserve.location">Ciudad y código postal</label>
+            <input id="reserve-location" name="ciudad_cp" type="text" autocomplete="postal-code" maxlength="120" data-i18n-placeholder="reserve.locationPh" placeholder="Barcelona, 08008" required />
+          </div>
+          <div class="reserve-field">
+            <label for="reserve-phone" data-i18n="reserve.phone">Teléfono / WhatsApp</label>
+            <input id="reserve-phone" name="telefono_whatsapp" type="tel" autocomplete="tel" maxlength="40" data-i18n-placeholder="reserve.phonePh" placeholder="+34 600 000 000" required />
+          </div>
+        </div>
+
+        <div class="reserve-field">
+          <label for="reserve-notes" data-i18n="reserve.notes">Notas / acabado (opcional)</label>
+          <textarea id="reserve-notes" name="notas" rows="3" maxlength="600" data-i18n-placeholder="reserve.notesPh" placeholder="Preferencia de tono, comentarios o recogida/envío..."></textarea>
+        </div>
+
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+
+        <label class="reserve-consent">
+          <input type="checkbox" name="consentimiento" value="Acepta la Política de Privacidad y Condiciones de Solicitud" required />
+          <span>
+            <span data-i18n="reserve.consentPrefix">Consiento el tratamiento de mis datos según la</span>
+            <button type="button" class="reserve-inline-link" data-open-legal="privacidad" data-i18n="reserve.privacyLink">Política de Privacidad</button>
+            <span data-i18n="reserve.consentAnd">y he leído las</span>
+            <a href="condiciones-venta.html" target="_blank" rel="noopener noreferrer" class="reserve-inline-link" data-i18n="legal.venta">Condiciones de venta</a>.
+          </span>
+        </label>
+
+        <p class="reserve-rgpd" data-i18n="reserve.rgpd">
+          Responsable: A-Z DISSENY, SL (NIF B60369329). Finalidad: gestionar tu reserva y avisarte por correo. Envío mediante FormSubmit.co.
+        </p>
+
+        <div class="reserve-status" id="reserve-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn-light reserve-submit" id="reserve-submit" data-i18n="reserve.submit">
+          Solicitar pieza
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact modal (Iniciar proyecto / Solicitar demo) -->
+  <div class="legal-modal reserve-modal" id="contact-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="legal-panel reserve-panel">
+      <button class="lightbox-close" id="contact-close" type="button" aria-label="Close">✕</button>
+      <span class="mono-tag reserve-eyebrow">AZ-DISSENY · BARCELONA</span>
+      <h3 id="contact-title" data-i18n="contact.title">Iniciar proyecto</h3>
+      <p class="reserve-sub" data-i18n="contact.sub">
+        Cuéntanos brevemente qué tienes en mente. Te responderemos directamente por correo o teléfono.
+      </p>
+
+      <form class="reserve-form" id="contact-form">
+        <div class="reserve-field">
+          <label for="contact-name" data-i18n="reserve.name">Nombre</label>
+          <input id="contact-name" name="nombre" type="text" autocomplete="name" maxlength="120" required />
+        </div>
+
+        <div class="reserve-field">
+          <label for="contact-email" data-i18n="reserve.email">Correo electrónico</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+        </div>
+
+        <div class="reserve-field">
+          <label for="contact-type" data-i18n="contact.type">Tipo de proyecto</label>
+          <select id="contact-type" name="tipo_proyecto" required>
+            <option value="Diseño industrial / CAD 3D" data-i18n="contact.typeIndustrial">Diseño industrial / CAD 3D</option>
+            <option value="Software / App / IA" data-i18n="contact.typeSoftware">Software / App / IA</option>
+            <option value="Demo prometeOS & localIDE" data-i18n="contact.typeDemo">Demo prometeOS &amp; localIDE</option>
+            <option value="Otro / Consulta general" data-i18n="contact.typeOther">Otro / Consulta general</option>
+          </select>
+        </div>
+
+        <div class="reserve-field">
+          <label for="contact-message" data-i18n="contact.message">Mensaje</label>
+          <textarea id="contact-message" name="mensaje" rows="3" maxlength="1500" data-i18n-placeholder="contact.messagePh" placeholder="Describe tu idea, plazos o cualquier detalle útil..." required></textarea>
+        </div>
+
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+
+        <label class="reserve-consent">
+          <input type="checkbox" name="consentimiento" value="Acepta la Política de Privacidad y Condiciones de Solicitud" required />
+          <span>
+            <span data-i18n="reserve.consentPrefix">Consiento el tratamiento de mis datos según la</span>
+            <button type="button" class="reserve-inline-link" data-open-legal="privacidad" data-i18n="reserve.privacyLink">Política de Privacidad</button>
+            <span data-i18n="reserve.consentAnd">y he leído las</span>
+            <a href="condiciones-venta.html" target="_blank" rel="noopener noreferrer" class="reserve-inline-link" data-i18n="legal.venta">Condiciones de venta</a>.
+          </span>
+        </label>
+
+        <p class="reserve-rgpd" data-i18n="contact.rgpd">
+          Responsable: A-Z DISSENY, SL (NIF B60369329). Finalidad: responder a tu consulta y preparar propuesta si aplica. Envío mediante FormSubmit.co.
+        </p>
+
+        <div class="reserve-status" id="contact-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn-light reserve-submit" id="contact-submit" data-i18n="contact.submit">
+          Enviar mensaje
+        </button>
+      </form>
+
+      <div class="contact-direct-row contact-modal-direct">
+        <a href="mailto:azdisseny.sl@gmail.com">azdisseny.sl@gmail.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+34626497263">+34 626 497 263</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://wa.me/34626497263" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </div>
+    </div>
   </div>
 
   <!-- Legal modal -->
@@ -609,6 +1032,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=20"></script>
+  <script type="module" src="app.js?v=39"></script>
 </body>
 </html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Cookies · A-Z DISSENY, SL</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-az.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="legal.css?v=1" />
+</head>
+<body>
+  <header class="legal-top">
+    <a href="index.html" class="legal-brand">
+      <img src="assets/images/logo-az.svg" alt="AZ-DISSENY" />
+      <span>AZ-DISSENY</span>
+    </a>
+    <div class="legal-top-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <a href="index.html" class="back-link">← Web</a>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <article data-lang-block="es">
+      <span class="legal-kicker">LSSI-CE · ARTÍCULO 22.2</span>
+      <h1>Política de Cookies</h1>
+      <p class="legal-updated">Última actualización: 19 de diciembre de 2026</p>
+
+      <h2>1. Sin cookies publicitarias ni analíticas</h2>
+      <p>El sitio web <strong>https://azdisseny.com</strong> <strong>no instala cookies propias ni de terceros</strong> con fines analíticos, publicitarios ni de elaboración de perfiles. Por este motivo no se muestra un banner de consentimiento de cookies, conforme al artículo 22.2 de la LSSI-CE y la Guía sobre el uso de las cookies de la AEPD.</p>
+
+      <h2>2. Almacenamiento local técnico</h2>
+      <p>Únicamente se guarda en el navegador del usuario la preferencia de idioma elegida (<code>az_lang</code>: <code>es</code> o <code>en</code>) mediante <code>localStorage</code>, un almacenamiento estrictamente técnico y exento de consentimiento al responder a una preferencia solicitada por el propio visitante.</p>
+
+      <h2>3. Recursos externos</h2>
+      <p>Para mostrar las tipografías (Google Fonts) y la librería 3D (jsDelivr), el navegador descarga archivos desde dichos servidores externos, que pueden recibir la dirección IP técnica de la petición. Puedes consultar más información en nuestra <a href="privacidad.html">Política de Privacidad</a>.</p>
+    </article>
+
+    <article data-lang-block="en">
+      <span class="legal-kicker">SPANISH LSSI-CE · ARTICLE 22.2</span>
+      <h1>Cookies Policy</h1>
+      <p class="legal-updated">Last updated: December 19, 2026</p>
+
+      <h2>1. No advertising or analytics cookies</h2>
+      <p><strong>https://azdisseny.com</strong> does <strong>not install first-party or third-party cookies</strong> for analytics, advertising or profiling purposes. Accordingly, no cookie consent banner is required under Article 22.2 of Spanish Law 34/2002 (LSSI-CE) and the AEPD Cookie Guidelines.</p>
+
+      <h2>2. Technical local storage</h2>
+      <p>The website only stores your selected language preference (<code>az_lang</code>: <code>es</code> or <code>en</code>) in your browser's <code>localStorage</code>, which is strictly technical and exempt from consent as it remembers a setting explicitly chosen by you.</p>
+
+      <h2>3. External resources</h2>
+      <p>To display webfonts (Google Fonts) and the 3D library (jsDelivr), your browser fetches static files from those servers, which receive the technical request IP address. See our <a href="privacidad.html">Privacy Policy</a> for details.</p>
+    </article>
+  </main>
+
+  <footer class="legal-foot">
+    <a href="aviso-legal.html">Aviso legal</a>
+    <a href="privacidad.html">Privacidad</a>
+    <a href="cookies.html" aria-current="page">Cookies</a>
+    <a href="condiciones-venta.html">Condiciones de venta</a>
+  </footer>
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('az_lang') || 'es';
+      const setLang = (l) => {
+        const lang = l === 'en' ? 'en' : 'es';
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        localStorage.setItem('az_lang', lang);
+        document.querySelectorAll('[data-set-lang]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-set-lang') === lang);
+        });
+      };
+      document.querySelectorAll('[data-set-lang]').forEach((b) => {
+        b.addEventListener('click', () => setLang(b.getAttribute('data-set-lang')));
+      });
+      setLang(saved);
+    })();
+  </script>
+</body>
+</html>
