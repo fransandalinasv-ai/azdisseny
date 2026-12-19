@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 
   <script type="importmap">
     {
@@ -614,71 +614,95 @@
           </div>
         </div>
 
-        <div class="prometeos-duo">
-          <article class="prometeos-piece">
-            <div class="prometeos-piece-head">
-              <span class="mono-tag" data-i18n="prometeos.p1Tag">01 · PROMETEOS</span>
-              <h3 data-i18n="prometeos.p1Title">El cerebro y las reglas</h3>
+        <div class="prometeos-bento">
+          <!-- 01 · AGENTES -->
+          <article class="prometeos-bento-card">
+            <div class="prometeos-bento-head">
+              <span class="mono-tag" data-i18n="prometeos.b1Tag">01 · AGENTES</span>
+              <h3 data-i18n="prometeos.b1Title">Equipo en cascada</h3>
             </div>
-            <p class="prometeos-piece-desc" data-i18n="prometeos.p1Desc">
-              Separa el saber hacer reutilizable, la identidad de marca y cada proyecto en su propio espacio aislado.
-              Un arnés de seguridad protege tus secretos y limita cada agente a su función.
+            <p class="prometeos-piece-desc" data-i18n="prometeos.b1Desc">
+              Cada agente tiene una única función, contexto propio y permisos acotados bajo un arnés de seguridad.
             </p>
-            <ul class="prometeos-points">
-              <li data-i18n="prometeos.p1B1">Memoria en 4 capas (aprende solo lo que apruebas)</li>
-              <li data-i18n="prometeos.p1B2">Proyectos aislados con estado vivo</li>
-              <li data-i18n="prometeos.p1B3">Panel de control y seguimiento</li>
-            </ul>
+            <div class="promo-visual-org" aria-hidden="true">
+              <div class="promo-org-node is-root">Orquestador</div>
+              <div class="promo-org-line"></div>
+              <div class="promo-org-row">
+                <span>Software</span>
+                <span>Diseño</span>
+                <span>Marketing</span>
+                <span>Operaciones</span>
+              </div>
+            </div>
           </article>
 
-          <article class="prometeos-piece">
-            <div class="prometeos-piece-head">
-              <span class="mono-tag" data-i18n="prometeos.p2Tag">02 · LOCALIDE</span>
-              <h3 data-i18n="prometeos.p2Title">La app para operar</h3>
+          <!-- 02 · MULTIMODELO -->
+          <article class="prometeos-bento-card">
+            <div class="prometeos-bento-head">
+              <span class="mono-tag" data-i18n="prometeos.b2Tag">02 · MULTIMODELO</span>
+              <h3 data-i18n="prometeos.b2Title">Sin atarse a un proveedor</h3>
             </div>
-            <p class="prometeos-piece-desc" data-i18n="prometeos.p2Desc">
-              El espacio de trabajo diario en tu ordenador y en el móvil (Android). Conversación directa con el
-              responsable de cada proyecto o con cualquier especialista, cero código en pantalla.
+            <p class="prometeos-piece-desc" data-i18n="prometeos.b2Desc">
+              Elige el mejor motor para cada tarea —en nube o local— con tus claves guardadas solo en tu equipo.
             </p>
-            <ul class="prometeos-points">
-              <li data-i18n="prometeos.p2B1">Multimodelo y agnóstico (Gemini, Claude, OpenAI, DeepSeek, Ollama…)</li>
-              <li data-i18n="prometeos.p2B2">Aprobación de plan antes de actuar</li>
-              <li data-i18n="prometeos.p2B3">Claves guardadas solo en tu ordenador</li>
-            </ul>
+            <div class="promo-model-chips" aria-hidden="true">
+              <span class="is-on">Gemini</span>
+              <span class="is-on">Claude</span>
+              <span>OpenAI</span>
+              <span>DeepSeek</span>
+              <span>Ollama · Local</span>
+            </div>
+          </article>
+
+          <!-- 03 · ESTADO VIVO -->
+          <article class="prometeos-bento-card">
+            <div class="prometeos-bento-head">
+              <span class="mono-tag" data-i18n="prometeos.b3Tag">03 · ESTADO VIVO</span>
+              <h3 data-i18n="prometeos.b3Title">Plan, memoria y trazabilidad</h3>
+            </div>
+            <p class="prometeos-piece-desc" data-i18n="prometeos.b3Desc">
+              Memoria en 4 capas que solo aprende lo que apruebas. Nada se ejecuta sin tu luz verde previa.
+            </p>
+            <div class="promo-flow-mini" aria-hidden="true">
+              <span>01 Petición</span>
+              <i>→</i>
+              <span>02 Plan</span>
+              <i>→</i>
+              <span>03 Ejecución</span>
+              <i>→</i>
+              <span class="is-done">04 Entregable</span>
+            </div>
+          </article>
+
+          <!-- 04 · ANÁLISIS DE DATOS -->
+          <article class="prometeos-bento-card">
+            <div class="prometeos-bento-head">
+              <span class="mono-tag" data-i18n="prometeos.b4Tag">04 · ANÁLISIS DE DATOS</span>
+              <h3 data-i18n="prometeos.b4Title">Control, consumo y métricas</h3>
+            </div>
+            <p class="prometeos-piece-desc" data-i18n="prometeos.b4Desc">
+              Seguimiento real del rendimiento, costes por proyecto, histórico de sesiones y auditoría de cada entrega.
+            </p>
+            <div class="promo-data-bars" aria-hidden="true">
+              <div class="promo-bar-row">
+                <span>Coste y tokens</span>
+                <div><i style="width: 72%"></i></div>
+              </div>
+              <div class="promo-bar-row">
+                <span>Entregas trazables</span>
+                <div><i style="width: 92%"></i></div>
+              </div>
+              <div class="promo-bar-row">
+                <span>Estado por vertical</span>
+                <div><i style="width: 84%"></i></div>
+              </div>
+            </div>
           </article>
         </div>
 
-        <div class="prometeos-flow" role="region" aria-label="Flujo de trabajo" data-i18n-aria-label="prometeos.flowAria">
-          <div class="prometeos-flow-head">
-            <span class="mono-tag" data-i18n="prometeos.flowKicker">FLUJO DE TRABAJO · BAJO EL ARNÉS DE SEGURIDAD</span>
-          </div>
-          <ol class="prometeos-flow-steps">
-            <li class="prometeos-step">
-              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f1Tag">01 · PETICIÓN</span>
-              <h4 data-i18n="prometeos.f1Title">Tu objetivo</h4>
-              <p data-i18n="prometeos.f1Desc">Defines qué necesitas en lenguaje natural, desde el ordenador o el móvil.</p>
-            </li>
-            <li class="prometeos-step">
-              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f2Tag">02 · PLAN</span>
-              <h4 data-i18n="prometeos.f2Title">Aprobación humana</h4>
-              <p data-i18n="prometeos.f2Desc">El responsable propone los pasos. Nada se ejecuta hasta que das luz verde.</p>
-            </li>
-            <li class="prometeos-step">
-              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f3Tag">03 · EJECUCIÓN</span>
-              <h4 data-i18n="prometeos.f3Title">Especialistas aislados</h4>
-              <p data-i18n="prometeos.f3Desc">Cada especialista trabaja solo en su proyecto, con reglas claras y permisos limitados.</p>
-            </li>
-            <li class="prometeos-step">
-              <span class="mono-tag prometeos-step-num" data-i18n="prometeos.f4Tag">04 · ENTREGABLE</span>
-              <h4 data-i18n="prometeos.f4Title">Listo y trazable</h4>
-              <p data-i18n="prometeos.f4Desc">Resultado revisado, guardado en su sitio y con el estado del proyecto al día.</p>
-            </li>
-          </ol>
-        </div>
-
-        <div class="prometeos-viewer" id="prometeos-viewer">
+        <div class="prometeos-viewer prometeos-viewer-split" id="prometeos-viewer">
           <div
-            class="prometeos-tabs"
+            class="prometeos-tabs prometeos-tabs-stack"
             role="tablist"
             aria-label="Vistas de localIDE"
             data-i18n-aria-label="prometeos.tabsAria"
@@ -692,9 +716,9 @@
               aria-controls="prometeos-panel"
               data-shot="agentes"
               data-src="assets/images/localide-agentes.webp"
-              data-i18n="prometeos.tab1"
             >
-              01 · Agentes
+              <span class="prometeos-tab-title" data-i18n="prometeos.tab1">01 · Agentes</span>
+              <span class="prometeos-tab-desc" data-i18n="prometeos.s1Cap">Conversación directa con el responsable del proyecto y acceso inmediato a cada especialista.</span>
             </button>
             <button
               type="button"
@@ -705,9 +729,9 @@
               aria-controls="prometeos-panel"
               data-shot="modelos"
               data-src="assets/images/localide-modelos.webp"
-              data-i18n="prometeos.tab2"
             >
-              02 · Multimodelo
+              <span class="prometeos-tab-title" data-i18n="prometeos.tab2">02 · Multimodelo</span>
+              <span class="prometeos-tab-desc" data-i18n="prometeos.s2Cap">Elige cualquier proveedor sin ataduras; tus claves viven únicamente en tu ordenador.</span>
             </button>
             <button
               type="button"
@@ -718,9 +742,9 @@
               aria-controls="prometeos-panel"
               data-shot="estado"
               data-src="assets/images/localide-estado.webp"
-              data-i18n="prometeos.tab3"
             >
-              03 · Estado vivo
+              <span class="prometeos-tab-title" data-i18n="prometeos.tab3">03 · Estado vivo</span>
+              <span class="prometeos-tab-desc" data-i18n="prometeos.s3Cap">Estado real, siguiente paso y seguimiento de cada proyecto siempre a la vista.</span>
             </button>
           </div>
 
@@ -1032,6 +1056,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=39"></script>
+  <script type="module" src="app.js?v=40"></script>
 </body>
 </html>
