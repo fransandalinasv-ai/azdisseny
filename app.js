@@ -185,6 +185,10 @@ const APPS_REEL = [
     index: '01',
     icon: 'assets/images/icon-menir.webp',
     image: 'assets/images/menir-01.webp',
+    kicker: {
+      es: '01 · ENFOQUE · BLOQUEADOR DE APPS',
+      en: '01 · FOCUS · APP BLOCKER',
+    },
     alt: {
       es: 'Menir · Bloqueador de apps con micro-retos mentales',
       en: 'Menir · App blocker with quick mental challenges',
@@ -195,17 +199,43 @@ const APPS_REEL = [
       en: 'Break automatic scrolling instantly. Three quick mental challenges before opening distracting apps, 100% private.',
     },
     pills: {
-      es: ['iOS', 'Pausa consciente', '100% privada'],
-      en: ['iOS', 'Mindful pause', '100% private'],
+      es: ['iOS', 'Pausa consciente', 'Retos a medida', '100% privada'],
+      en: ['iOS', 'Mindful pause', 'Custom challenges', '100% private'],
     },
     tag: {
       es: 'APP STORE',
       en: 'APP STORE',
     },
-    caption: {
-      es: 'Menir · Bloqueador de apps con micro-retos mentales para frenar el scroll automático (Disponible en App Store)',
-      en: 'Menir · App blocker with quick mental challenges to stop automatic scrolling (Available on App Store)',
-    },
+    slides: [
+      {
+        src: 'assets/images/menir-01.webp',
+        caption: {
+          es: 'Panel principal y control de atención diario',
+          en: 'Main dashboard and daily attention control',
+        },
+      },
+      {
+        src: 'assets/images/menir-02.png',
+        caption: {
+          es: 'Micro-reto mental antes de abrir apps adictivas',
+          en: 'Quick mental math challenge before opening distracting apps',
+        },
+      },
+      {
+        src: 'assets/images/menir-03.webp',
+        caption: {
+          es: 'Dificultad y fricción adaptables a tu momento',
+          en: 'Customizable difficulty and friction level',
+        },
+      },
+      {
+        src: 'assets/images/menir-04.webp',
+        caption: {
+          es: 'Selección de apps protegidas 100% en local',
+          en: 'Guarded apps selection — 100% private on device',
+        },
+      },
+    ],
     available: true,
     appStoreUrl: 'https://apps.apple.com/es/app/menir-bloqueador-de-apps/id6831104861',
   },
@@ -214,27 +244,64 @@ const APPS_REEL = [
     index: '02',
     icon: 'assets/images/icon-medixi.webp',
     image: 'assets/images/medixi-01.webp',
+    kicker: {
+      es: '02 · YA EN APP STORE · BARCELONA',
+      en: '02 · LIVE ON APP STORE · BARCELONA',
+    },
     alt: {
       es: 'mediXI · Mapa en vivo de cafeterías por gremio en Barcelona',
       en: 'mediXI · Live map of curated guild cafés in Barcelona',
     },
     title: { es: 'mediXI', en: 'mediXI' },
     description: {
-      es: 'Encuentra a tu gente en el mundo real. Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona con check-in, muro social y chat directo.',
-      en: 'Find your people in the real world. Live map of curated guild cafés in Barcelona with check-in, social wall and direct chat.',
+      es: 'Encuentra a tu gente en el mundo real. Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona — Creators, Strategy, Design, Tech and AI — con check-in, muro social y chat directo.',
+      en: 'Find your people in the real world. Live map of curated guild cafés in Barcelona — Creators, Strategy, Design, Tech and AI — with check-ins, social wall and direct chat.',
     },
     pills: {
-      es: ['iOS', 'Mapa en vivo', '4 gremios'],
-      en: ['iOS', 'Live map', '4 guilds'],
+      es: ['iOS', 'Mapa en vivo', '4 gremios', 'Conexiones reales'],
+      en: ['iOS', 'Live map', '4 guilds', 'Real connections'],
     },
     tag: {
       es: 'APP STORE',
       en: 'APP STORE',
     },
-    caption: {
-      es: 'mediXI · Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona (Disponible en App Store)',
-      en: 'mediXI · Live map of curated guild cafés in Barcelona (Available on App Store)',
-    },
+    slides: [
+      {
+        src: 'assets/images/medixi-01.webp',
+        caption: {
+          es: 'Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona',
+          en: 'Live map of curated guild cafés across Barcelona',
+        },
+      },
+      {
+        src: 'assets/images/medixi-02.webp',
+        caption: {
+          es: 'Descubre cafeterías preparadas para trabajar, filtradas por barrio y gremio',
+          en: 'Discover cafés built for work, filtered by neighborhood and guild',
+        },
+      },
+      {
+        src: 'assets/images/medixi-03.webp',
+        caption: {
+          es: 'Espacios laptop-friendly con enchufes, WiFi rápido y enlace directo a Google Maps',
+          en: 'Laptop-friendly spots with power outlets, fast WiFi and direct Google Maps link',
+        },
+      },
+      {
+        src: 'assets/images/medixi-04.webp',
+        caption: {
+          es: 'Check-in en 1 toque: elige entre Modo Foco o Abierto a conectar (auto check-out 3h)',
+          en: '1-tap check-in: switch between Focus Mode and Open to Connect (3h auto checkout)',
+        },
+      },
+      {
+        src: 'assets/images/medixi-05.webp',
+        caption: {
+          es: 'Comparte en qué estás trabajando desde tu mesa, sin algoritmos',
+          en: 'Share what you are building from your table, with zero algorithms',
+        },
+      },
+    ],
     available: true,
     appStoreUrl: 'https://apps.apple.com/es/app/medixi/id6835656313',
   },
@@ -243,6 +310,10 @@ const APPS_REEL = [
     index: '03',
     icon: 'assets/images/icon-matinium.webp',
     image: 'assets/images/matinium-hero.webp',
+    kicker: {
+      es: '03 · RITUAL DIARIO · BIENESTAR',
+      en: '03 · DAILY RITUAL · WELLNESS',
+    },
     alt: {
       es: 'Matinium · Ritual diario y diseño circadiano',
       en: 'Matinium · Daily ritual and circadian design',
@@ -253,23 +324,46 @@ const APPS_REEL = [
       en: 'Start your day with clarity and close it in silence. Circadian design and a 12-week guided flow with no streaks or noise.',
     },
     pills: {
-      es: ['Ritmo circadiano', '12 semanas', 'Offline'],
-      en: ['Circadian rhythm', '12 weeks', 'Offline'],
+      es: ['Ritmo circadiano', '12 semanas', 'Offline privado'],
+      en: ['Circadian rhythm', '12 weeks', 'Private offline'],
     },
     tag: {
       es: 'PRÓXIMAMENTE',
       en: 'COMING SOON',
     },
-    caption: {
-      es: 'Matinium · Ritual diario y diseño circadiano de 12 semanas, 100% offline y privado (Próximamente)',
-      en: 'Matinium · Daily ritual and 12-week circadian design, 100% offline and private (Coming soon)',
-    },
+    slides: [
+      {
+        src: 'assets/images/matinium-hero.webp',
+        caption: {
+          es: 'Del amanecer al descanso: interfaz circadiana adaptada a la hora del día',
+          en: 'Morning to night circadian flow adapted to the time of day',
+        },
+      },
+      {
+        src: 'assets/images/matinium-02.png',
+        caption: {
+          es: 'Tres prioridades claras cada mañana, sin listas infinitas',
+          en: 'Three clear daily priorities every morning, no endless lists',
+        },
+      },
+      {
+        src: 'assets/images/matinium-03.png',
+        caption: {
+          es: 'Cierre nocturno en negro puro para desconectar sin ruido',
+          en: 'Pure black evening wind-down for calm reflection',
+        },
+      },
+    ],
   },
   {
     id: 'app-producty',
     index: '04',
     icon: 'assets/images/icon-producty.webp',
     image: 'assets/images/producty-01.webp',
+    kicker: {
+      es: '04 · ENFOQUE PROFUNDO · EJECUCIÓN',
+      en: '04 · DEEP FOCUS · EXECUTION',
+    },
     alt: {
       es: 'Producty · Modo búnker y ejecución en 6 fases',
       en: 'Producty · Bunker mode and 6-phase execution',
@@ -280,17 +374,43 @@ const APPS_REEL = [
       en: 'Turn big goals into 6 executable phases, enter distraction-free bunker mode and measure every real minute of work.',
     },
     pills: {
-      es: ['6 fases', 'Modo búnker', 'Telemetría'],
-      en: ['6 phases', 'Bunker mode', 'Telemetry'],
+      es: ['Plan en 6 fases', 'Modo búnker', 'Telemetría real'],
+      en: ['6-phase plan', 'Bunker mode', 'Real telemetry'],
     },
     tag: {
       es: 'PRÓXIMAMENTE',
       en: 'COMING SOON',
     },
-    caption: {
-      es: 'Producty · Plan en 6 fases, modo búnker sin distracciones y telemetría real (Próximamente)',
-      en: 'Producty · 6-phase plan, distraction-free bunker mode and real time telemetry (Coming soon)',
-    },
+    slides: [
+      {
+        src: 'assets/images/producty-01.webp',
+        caption: {
+          es: 'Modo Búnker sin distracciones para sesiones de foco real',
+          en: 'Distraction-free Bunker Mode for deep focus sessions',
+        },
+      },
+      {
+        src: 'assets/images/producty-02.webp',
+        caption: {
+          es: 'Desglose de objetivos complejos en 6 fases ejecutables',
+          en: 'Break complex goals into a 6-phase executable roadmap',
+        },
+      },
+      {
+        src: 'assets/images/producty-03.webp',
+        caption: {
+          es: 'Compromiso de sesión para sostener la concentración',
+          en: 'Deep focus session lock to sustain momentum',
+        },
+      },
+      {
+        src: 'assets/images/producty-04.webp',
+        caption: {
+          es: 'Telemetría y medición real del tiempo invertido',
+          en: 'Real-time telemetry of focused work',
+        },
+      },
+    ],
   },
 ];
 
@@ -474,8 +594,9 @@ const I18N = {
     'apps.tabsAria': 'Aplicaciones propias',
     'apps.reelTitle': 'Apps <em>propias</em>',
     'apps.reelLead': 'Herramientas móviles diseñadas y programadas en casa para proteger la atención, ordenar el día y conectar en el mundo real.',
-    'apps.reelNote': 'Pulsa cualquier pantalla para verla en grande o descarga directamente en App Store.',
-    'apps.viewScreen': 'Ver pantalla ↗',
+    'apps.reelNote': 'Pulsa cualquier app para abrir su presentación completa o descarga directamente en App Store.',
+    'apps.viewScreen': 'Ver presentación ↗',
+    'apps.comingSoonNote': 'En desarrollo · Próximamente en App Store',
     'medixi.kicker': '01 · YA EN APP STORE · BARCELONA',
     'medixi.lead': 'Encuentra a tu gente en el mundo real. Mapa en vivo de cafeterías seleccionadas por gremio en Barcelona — Creators, Strategy, Design, Tech and AI — con check-in, muro social y chat directo.',
     'medixi.p1': 'Disponible en iOS',
@@ -680,8 +801,9 @@ const I18N = {
     'apps.tabsAria': 'In-house apps',
     'apps.reelTitle': 'In-house <em>apps</em>',
     'apps.reelLead': 'Mobile tools designed and built in-house to protect attention, structure the day and spark real-world connections.',
-    'apps.reelNote': 'Tap any screen to view full size or download directly on the App Store.',
-    'apps.viewScreen': 'View screen ↗',
+    'apps.reelNote': 'Tap any app to open its full presentation or download directly on the App Store.',
+    'apps.viewScreen': 'View presentation ↗',
+    'apps.comingSoonNote': 'In development · Coming soon to App Store',
     'medixi.kicker': '01 · LIVE ON APP STORE · BARCELONA',
     'medixi.lead': 'Find your people in the real world. A live map of curated guild cafés across Barcelona — Creators, Strategy, Design, Tech and AI — with check-ins, social wall and direct chat.',
     'medixi.p1': 'Available on iOS',
@@ -1192,8 +1314,6 @@ const lightboxClose = document.getElementById('lightbox-close');
 
 function openLightbox(src, caption, options = {}) {
   const showReserve = Boolean(options.showActions);
-  const appStoreUrl = options.appStoreUrl || '';
-  const hasAnyActions = showReserve || Boolean(appStoreUrl);
   const reserveKey = options.reserveKey || 'columna';
   const showMakerworld = Boolean(options.showMakerworld);
   lightboxReserveProduct = reserveKey;
@@ -1201,9 +1321,9 @@ function openLightbox(src, caption, options = {}) {
   lightboxImg.alt = caption || '';
   lightboxCaption.textContent = caption || '';
   if (lightboxActions) {
-    lightboxActions.hidden = !hasAnyActions;
+    lightboxActions.hidden = !showReserve;
   }
-  lightbox.classList.toggle('has-actions', hasAnyActions);
+  lightbox.classList.toggle('has-actions', showReserve);
   if (openReserveBtn) {
     openReserveBtn.hidden = !showReserve;
     if (showReserve) {
@@ -1211,17 +1331,6 @@ function openLightbox(src, caption, options = {}) {
       const dict = I18N[currentLang] || I18N.es;
       openReserveBtn.setAttribute('data-i18n', prod.ctaKey || 'columna.ctaReserve');
       openReserveBtn.textContent = dict[prod.ctaKey] || dict['columna.ctaReserve'];
-    }
-  }
-  const appStoreLink = document.getElementById('lightbox-appstore-link');
-  if (appStoreLink) {
-    appStoreLink.hidden = !appStoreUrl;
-    if (appStoreUrl) {
-      appStoreLink.href = appStoreUrl;
-      const dict = I18N[currentLang] || I18N.es;
-      appStoreLink.textContent = dict['medixi.cta'];
-    } else {
-      appStoreLink.removeAttribute('href');
     }
   }
   const mwLink = document.getElementById('columna-makerworld-link');
@@ -1232,6 +1341,154 @@ function openLightbox(src, caption, options = {}) {
   lightbox.classList.add('is-open');
   lightbox.setAttribute('aria-hidden', 'false');
 }
+
+/* ---------- Dedicated Formal App Presentation Modal ---------- */
+const appDetailModal = document.getElementById('app-detail-modal');
+const appDetailClose = document.getElementById('app-detail-close');
+const appDetailIcon = document.getElementById('app-detail-icon');
+const appDetailKicker = document.getElementById('app-detail-kicker');
+const appDetailBadge = document.getElementById('app-detail-badge');
+const appDetailTitle = document.getElementById('app-detail-title');
+const appDetailLead = document.getElementById('app-detail-lead');
+const appDetailPills = document.getElementById('app-detail-pills');
+const appDetailSlideImg = document.getElementById('app-detail-slide-img');
+const appDetailSlideCounter = document.getElementById('app-detail-slide-counter');
+const appDetailSlideCaption = document.getElementById('app-detail-slide-caption');
+const appDetailThumbs = document.getElementById('app-detail-thumbs');
+const appDeckPrev = document.getElementById('app-deck-prev');
+const appDeckNext = document.getElementById('app-deck-next');
+const appDetailStore = document.getElementById('app-detail-store');
+const appDetailSoon = document.getElementById('app-detail-soon');
+
+let activeAppPresentation = null;
+let activeAppSlideIdx = 0;
+
+function renderAppPresentationSlide() {
+  if (!activeAppPresentation) return;
+  const slides = activeAppPresentation.slides || [{ src: activeAppPresentation.image, caption: activeAppPresentation.description }];
+  const total = slides.length;
+  activeAppSlideIdx = clamp(activeAppSlideIdx, 0, total - 1);
+  const current = slides[activeAppSlideIdx];
+  if (appDetailSlideImg) {
+    appDetailSlideImg.src = current.src;
+    appDetailSlideImg.alt = `${getLocalized(activeAppPresentation.title)} — ${getLocalized(current.caption)}`;
+  }
+  if (appDetailSlideCounter) {
+    appDetailSlideCounter.textContent = `${String(activeAppSlideIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  }
+  if (appDetailSlideCaption) {
+    appDetailSlideCaption.textContent = getLocalized(current.caption);
+  }
+  if (appDeckPrev) {
+    appDeckPrev.hidden = total <= 1;
+    appDeckPrev.disabled = activeAppSlideIdx <= 0;
+  }
+  if (appDeckNext) {
+    appDeckNext.hidden = total <= 1;
+    appDeckNext.disabled = activeAppSlideIdx >= total - 1;
+  }
+  if (appDetailThumbs) {
+    Array.from(appDetailThumbs.children).forEach((btn, idx) => {
+      btn.classList.toggle('is-active', idx === activeAppSlideIdx);
+    });
+  }
+}
+
+function openAppPresentation(appItem) {
+  if (!appDetailModal || !appItem) return;
+  activeAppPresentation = appItem;
+  activeAppSlideIdx = 0;
+  const dict = I18N[currentLang] || I18N.es;
+
+  if (appDetailIcon) appDetailIcon.src = appItem.icon;
+  if (appDetailKicker) appDetailKicker.textContent = getLocalized(appItem.kicker);
+  if (appDetailBadge) {
+    appDetailBadge.textContent = getLocalized(appItem.tag);
+    appDetailBadge.className = appItem.available ? 'reel-card-tag is-available' : 'reel-card-tag';
+  }
+  if (appDetailTitle) appDetailTitle.textContent = getLocalized(appItem.title);
+  if (appDetailLead) appDetailLead.textContent = getLocalized(appItem.description);
+  if (appDetailPills) {
+    const list = (appItem.pills && (appItem.pills[currentLang] || appItem.pills.es)) || [];
+    appDetailPills.innerHTML = '';
+    list.forEach((p) => {
+      const li = document.createElement('li');
+      li.textContent = p;
+      appDetailPills.appendChild(li);
+    });
+  }
+  if (appDetailThumbs) {
+    const slides = appItem.slides || [];
+    appDetailThumbs.innerHTML = '';
+    appDetailThumbs.hidden = slides.length <= 1;
+    slides.forEach((s, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = idx === 0 ? 'app-detail-thumb is-active' : 'app-detail-thumb';
+      b.setAttribute('aria-label', `${getLocalized(appItem.title)} ${idx + 1}`);
+      const im = document.createElement('img');
+      im.src = s.src;
+      im.alt = '';
+      im.loading = 'lazy';
+      b.appendChild(im);
+      b.addEventListener('click', () => {
+        activeAppSlideIdx = idx;
+        renderAppPresentationSlide();
+      });
+      appDetailThumbs.appendChild(b);
+    });
+  }
+  if (appDetailStore) {
+    if (appItem.appStoreUrl) {
+      appDetailStore.hidden = false;
+      appDetailStore.href = appItem.appStoreUrl;
+      appDetailStore.textContent = dict['medixi.cta'];
+    } else {
+      appDetailStore.hidden = true;
+      appDetailStore.removeAttribute('href');
+    }
+  }
+  if (appDetailSoon) {
+    appDetailSoon.hidden = Boolean(appItem.appStoreUrl);
+    appDetailSoon.textContent = dict['apps.comingSoonNote'];
+  }
+
+  renderAppPresentationSlide();
+  appDetailModal.classList.add('is-open');
+  appDetailModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeAppPresentation() {
+  if (!appDetailModal) return;
+  appDetailModal.classList.remove('is-open');
+  appDetailModal.setAttribute('aria-hidden', 'true');
+  activeAppPresentation = null;
+}
+
+if (appDetailClose) appDetailClose.addEventListener('click', closeAppPresentation);
+if (appDetailModal) {
+  appDetailModal.addEventListener('click', (e) => {
+    if (e.target === appDetailModal) closeAppPresentation();
+  });
+}
+if (appDeckPrev) {
+  appDeckPrev.addEventListener('click', () => {
+    activeAppSlideIdx -= 1;
+    renderAppPresentationSlide();
+  });
+}
+if (appDeckNext) {
+  appDeckNext.addEventListener('click', () => {
+    activeAppSlideIdx += 1;
+    renderAppPresentationSlide();
+  });
+}
+window.addEventListener('keydown', (e) => {
+  if (!appDetailModal || !appDetailModal.classList.contains('is-open')) return;
+  if (e.key === 'Escape') closeAppPresentation();
+  else if (e.key === 'ArrowLeft') { activeAppSlideIdx -= 1; renderAppPresentationSlide(); }
+  else if (e.key === 'ArrowRight') { activeAppSlideIdx += 1; renderAppPresentationSlide(); }
+});
 
 function closeLightbox() {
   lightbox.classList.remove('is-open');
@@ -1380,12 +1637,7 @@ function buildAppsReelTrack(items, trackEl, counterEl) {
 
     stageBtn.append(img, idx);
 
-    const openAppLightbox = () => {
-      openLightbox(item.image, getLocalized(item.caption), {
-        showActions: false,
-        appStoreUrl: item.appStoreUrl || '',
-      });
-    };
+    const openAppLightbox = () => openAppPresentation(item);
     stageBtn.addEventListener('click', openAppLightbox);
 
     const body = document.createElement('div');

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 
   <script type="importmap">
     {
@@ -884,16 +884,6 @@
           Solicitar pieza (8 €)
         </button>
         <a
-          class="btn-light lightbox-btn"
-          id="lightbox-appstore-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          hidden
-          data-i18n="medixi.cta"
-        >
-          Descargar en App Store ↗
-        </a>
-        <a
           class="btn-ghost-dark lightbox-btn is-disabled"
           id="columna-makerworld-link"
           aria-disabled="true"
@@ -904,6 +894,49 @@
         </a>
       </div>
     </figure>
+  </div>
+
+  <!-- Dedicated Formal App Presentation Modal (isolated from physical pieces) -->
+  <div class="legal-modal app-detail-modal" id="app-detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="app-detail-title">
+    <div class="legal-panel app-detail-panel">
+      <button class="lightbox-close" id="app-detail-close" type="button" aria-label="Close">✕</button>
+
+      <div class="app-detail-header">
+        <img id="app-detail-icon" class="app-detail-icon" src="" alt="" />
+        <div class="app-detail-heading">
+          <div class="app-detail-kicker-row">
+            <span class="mono-tag" id="app-detail-kicker"></span>
+            <span class="reel-card-tag" id="app-detail-badge"></span>
+          </div>
+          <h3 id="app-detail-title"></h3>
+        </div>
+      </div>
+
+      <p class="app-detail-lead" id="app-detail-lead"></p>
+      <ul class="app-card-pills app-detail-pills" id="app-detail-pills"></ul>
+
+      <div class="app-detail-deck" id="app-detail-deck">
+        <div class="app-detail-stage">
+          <button type="button" class="app-deck-arrow app-deck-prev" id="app-deck-prev" aria-label="Anterior" data-i18n-aria-label="reel.prev">←</button>
+          <img id="app-detail-slide-img" src="" alt="" />
+          <button type="button" class="app-deck-arrow app-deck-next" id="app-deck-next" aria-label="Siguiente" data-i18n-aria-label="reel.next">→</button>
+        </div>
+        <div class="app-detail-slide-meta">
+          <span class="mono-tag" id="app-detail-slide-counter">01 / 01</span>
+          <p id="app-detail-slide-caption"></p>
+        </div>
+        <div class="app-detail-thumbs" id="app-detail-thumbs"></div>
+      </div>
+
+      <div class="app-detail-footer" id="app-detail-footer">
+        <a id="app-detail-store" class="btn-light" target="_blank" rel="noopener noreferrer" hidden data-i18n="medixi.cta">
+          Descargar en App Store ↗
+        </a>
+        <span class="mono-tag app-detail-soon" id="app-detail-soon" hidden data-i18n="apps.comingSoonNote">
+          En desarrollo · Próximamente en App Store
+        </span>
+      </div>
+    </div>
   </div>
 
   <!-- Reserve modal (Lapicero Columna) -->
@@ -1056,6 +1089,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=40"></script>
+  <script type="module" src="app.js?v=43"></script>
 </body>
 </html>
