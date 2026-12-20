@@ -1937,13 +1937,34 @@ body.theme-dark .rail-track {
   margin: 0 -76px 24px -56px;
 }
 
-.app-collection .collection-sticky {
-  height: auto;
-  min-height: 100svh;
-  overflow-x: clip;
-  overflow-y: visible;
-  padding: 72px 76px 28px 56px;
-  gap: 12px;
+@media (min-width: 769px) {
+  .app-collection .collection-sticky {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding: 72px 76px 28px 56px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-collection {
+    margin: 0 -20px 16px -20px;
+    padding: 40px 0 36px;
+  }
+  .app-collection .collection-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    gap: 16px;
+    overflow: visible;
+  }
+  .app-collection .reel-nav-btn {
+    top: 112px;
+  }
 }
 
 /* prometeOS Bento Grid (Agentes, Multimodelo, Estado vivo, Análisis de datos) + Split Viewer */
@@ -2501,11 +2522,12 @@ body.theme-dark .rail-track {
 
 @media (max-width: 768px) {
   .app-reel-card {
-    flex: 0 0 86vw;
-    max-width: 356px;
+    flex: 0 0 calc(100vw - 44px);
+    max-width: 344px;
+    scroll-snap-align: center;
   }
   .app-card-stage {
-    height: 220px;
+    height: 205px;
   }
 }
 
