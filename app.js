@@ -46,11 +46,11 @@ const RESERVE_PRODUCTS = {
     product: 'Maqueta Sagrada Família (100 €)',
   },
   roca: {
-    eyebrow: 'AZ-DISSENY · 50 €',
+    eyebrow: 'AZ-DISSENY · 100 €',
     titleKey: 'reserve.titleRoca',
     ctaKey: 'roca.ctaReserve',
     subject: 'Solicitud Roca de Foc — azdisseny.com',
-    product: 'Roca de Foc (50 €)',
+    product: 'Roca de Foc (100 €)',
   },
 };
 let activeReserveProduct = 'columna';
@@ -421,20 +421,20 @@ const I18N = {
   es: {
     pageTitle: 'AZ-DISSENY · De la Materia al Software',
     'nav.origin': '00 · Origen',
-    'nav.surfrack': '01 · Surfrack',
-    'nav.roca': '02 · Roca de Foc',
-    'nav.bolet': '03 · Bolet Lamp',
+    'nav.naval': '01 · Naval',
+    'nav.lamps': '03 · Lámparas',
+    'nav.surfrack': '02 · Surfrack',
     'legal.aviso': 'Aviso legal',
     'legal.privacidad': 'Privacidad',
     'legal.cookies': 'Cookies',
     'legal.venta': 'Condiciones de venta',
-    'nav.naval': '04 · Naval',
-    'archive.ariaSection': 'Más proyectos físicos',
-    'archive.kicker': '02 — 04 · MÁS PROYECTOS FÍSICOS',
-    'roca.summary': 'Iluminación escultórica · PLA 3D · 50 €',
-    'bolet.summary': 'Biomaterial · Micelio',
+    'archive.ariaSection': 'Proyectos físicos',
+    'archive.kicker': '01 — 03 · PROYECTOS FÍSICOS',
+    'lamps.title': 'Lámparas de autor',
+    'lamps.summary': 'Bolet Lamp · Roca de Foc',
+    'surfrack.summary': 'Diseño industrial · CAD 3D',
     'naval.summary': '+45 barcos · Bajo NDA',
-    'naval.kicker': '04 / PRODUCCIÓN EN SERIE · +45 BARCOS · BAJO NDA',
+    'naval.kicker': '01 / PRODUCCIÓN EN SERIE · +45 BARCOS · BAJO NDA',
     'naval.title': 'Sistemas navales',
     'naval.lead': '<strong>Del CAD al astillero.</strong> Sistemas electromecánicos interiores, consolas y bastidores de electrónica en chapa marina 5083, diseñados y producidos en serie para más de 45 embarcaciones.',
     'naval.spec1K': 'ESCALA',
@@ -502,14 +502,14 @@ const I18N = {
     'contact.submit': 'Enviar mensaje',
     'contact.success': 'Mensaje enviado. Te responderemos pronto por correo o teléfono.',
     'contact.error': 'No se ha podido enviar el mensaje. Escríbenos a azdisseny.sl@gmail.com o llama al +34 626 497 263.',
-    'nav.software': '05 · Software e IA',
+    'nav.software': '04 · Software e IA',
     'nav.cta': 'Iniciar proyecto ↗',
     'hero.metaLeft': 'ESTUDIO DE PRODUCTO FÍSICO Y DIGITAL · BARCELONA',
     'hero.metaRight': 'A · MATERIA / Z · SOFTWARE',
     'hero.title': 'Toda idea nace sin forma.<br /><em>Nosotros la materializamos.</em>',
     'hero.lead': 'Diseño industrial, ingeniería y software propio bajo una misma dirección de arte.',
     'hero.cue': 'EXPLORAR LA OBRA',
-    'surfrack.kicker': '01 / DISEÑO INDUSTRIAL · CAD 3D',
+    'surfrack.kicker': '02 / DISEÑO INDUSTRIAL · CAD 3D',
     'surfrack.lead': '<strong>Líquido convertido en estructura.</strong> Un soporte vertical escultórico impreso en 3D con base fluida anti-vuelco, pensado para sostener una tabla 5\'10" como una pieza de galería.',
     'surfrack.spec1K': 'GEOMETRÍA',
     'surfrack.spec1V': 'Tres quillas thruster · 2 piezas ensamblables',
@@ -518,15 +518,15 @@ const I18N = {
     'surfrack.thumb1': 'En uso · 5\'10" ↗',
     'surfrack.thumb2': 'Base líquida ↗',
     'surfrack.reelCaption': 'RENDER 360° REAL · NEGRO MATE',
-    'roca.kicker': '02 / LUZ ESCULPIDA · BAJO PEDIDO · 50 €',
+    'roca.kicker': '03.B / LUZ ESCULPIDA · BAJO PEDIDO · 100 €',
     'roca.lead': 'Cinco pétalos orgánicos impresos en 3D en PLA que envuelven una esfera de luz cálida y proyectan sombras vivas sobre la arquitectura.',
     'roca.spec1K': 'FABRICACIÓN',
     'roca.spec1V': 'Impresa en 3D en PLA tono hueso mate',
     'roca.spec2K': 'DISPONIBILIDAD',
-    'roca.spec2V': 'Bajo pedido sin pago previo · 50 €',
-    'roca.ctaReserve': 'Solicitar pieza (50 €)',
+    'roca.spec2V': 'Bajo pedido sin pago previo · 100 €',
+    'roca.ctaReserve': 'Solicitar pieza (100 €)',
     'roca.cta': 'Ver a pantalla completa ↗',
-    'bolet.kicker': '03 / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS',
+    'bolet.kicker': '03.A / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS',
     'bolet.lead': 'Lámpara circular 100% biodegradable cultivada en micelio orgánico dentro de moldes 3D a medida. Se enciende y regula pasando la mano, sin tocar el material.',
     'bolet.spec1K': 'INTERACCIÓN',
     'bolet.spec1V': 'Sensor de proximidad sin contacto integrado',
@@ -628,20 +628,20 @@ const I18N = {
   en: {
     pageTitle: 'AZ-DISSENY · From Matter to Software',
     'nav.origin': '00 · Origin',
-    'nav.surfrack': '01 · Surfrack',
-    'nav.roca': '02 · Roca de Foc',
-    'nav.bolet': '03 · Bolet Lamp',
+    'nav.naval': '01 · Naval',
+    'nav.lamps': '03 · Lamps',
+    'nav.surfrack': '02 · Surfrack',
     'legal.aviso': 'Legal notice',
     'legal.privacidad': 'Privacy',
     'legal.cookies': 'Cookies',
     'legal.venta': 'Terms of sale',
-    'nav.naval': '04 · Naval',
-    'archive.ariaSection': 'More physical work',
-    'archive.kicker': '02 — 04 · MORE PHYSICAL WORK',
-    'roca.summary': 'Sculpted light · 3D PLA · €50',
-    'bolet.summary': 'Biomaterial · Mycelium',
+    'archive.ariaSection': 'Physical work',
+    'archive.kicker': '01 — 03 · PHYSICAL WORK',
+    'lamps.title': 'Author lamps',
+    'lamps.summary': 'Bolet Lamp · Roca de Foc',
+    'surfrack.summary': 'Industrial design · 3D CAD',
     'naval.summary': '45+ vessels · Under NDA',
-    'naval.kicker': '04 / SERIES PRODUCTION · 45+ VESSELS · UNDER NDA',
+    'naval.kicker': '01 / SERIES PRODUCTION · 45+ VESSELS · UNDER NDA',
     'naval.title': 'Naval systems',
     'naval.lead': '<strong>From CAD to shipyard.</strong> Interior electromechanical systems, consoles and electronics racks in marine 5083 sheet metal, engineered and produced in series for 45+ vessels.',
     'naval.spec1K': 'SCALE',
@@ -709,14 +709,14 @@ const I18N = {
     'contact.submit': 'Send message',
     'contact.success': 'Message sent. We will get back to you shortly by email or phone.',
     'contact.error': 'Your message could not be sent. Please email azdisseny.sl@gmail.com or call +34 626 497 263.',
-    'nav.software': '05 · Software and AI',
+    'nav.software': '04 · Software and AI',
     'nav.cta': 'Start a project ↗',
     'hero.metaLeft': 'PHYSICAL AND DIGITAL PRODUCT STUDIO · BARCELONA',
     'hero.metaRight': 'A · MATTER / Z · SOFTWARE',
     'hero.title': 'Every idea starts formless.<br /><em>We shape it into reality.</em>',
     'hero.lead': 'Industrial design, product engineering and in-house software under one clear art direction.',
     'hero.cue': 'EXPLORE THE WORK',
-    'surfrack.kicker': '01 / INDUSTRIAL DESIGN · 3D CAD',
+    'surfrack.kicker': '02 / INDUSTRIAL DESIGN · 3D CAD',
     'surfrack.lead': '<strong>Liquid turned into structure.</strong> A sculptural 3D-printed vertical surfboard stand with a fluid anti-tip base, crafted to hold a 5\'10" board like a gallery piece.',
     'surfrack.spec1K': 'ARCHITECTURE',
     'surfrack.spec1V': 'Thruster triple-fin · 2 interlocking halves',
@@ -725,15 +725,15 @@ const I18N = {
     'surfrack.thumb1': 'In use · 5\'10" ↗',
     'surfrack.thumb2': 'Fluid base ↗',
     'surfrack.reelCaption': 'REAL 360° RENDER · MATTE BLACK',
-    'roca.kicker': '02 / SCULPTED LIGHT · MADE TO ORDER · €50',
+    'roca.kicker': '03.B / SCULPTED LIGHT · MADE TO ORDER · €100',
     'roca.lead': 'Five organic 3D-printed PLA petals cradling a warm light globe and casting living shadows across the room.',
     'roca.spec1K': 'BUILD',
     'roca.spec1V': '3D printed in matte bone-white PLA',
     'roca.spec2K': 'AVAILABILITY',
-    'roca.spec2V': 'Made to order with no upfront payment · €50',
-    'roca.ctaReserve': 'Request piece (€50)',
+    'roca.spec2V': 'Made to order with no upfront payment · €100',
+    'roca.ctaReserve': 'Request piece (€100)',
     'roca.cta': 'View full screen ↗',
-    'bolet.kicker': '03 / LIVING MATTER · BIOMATERIAL RESEARCH · NETHERLANDS',
+    'bolet.kicker': '03.A / LIVING MATTER · BIOMATERIAL RESEARCH · NETHERLANDS',
     'bolet.lead': '100% biodegradable circular lamp grown in organic mycelium inside custom 3D-printed molds. Controlled effortlessly by hovering your hand, without touching the material.',
     'bolet.spec1K': 'INTERACTION',
     'bolet.spec1V': 'Integrated contactless proximity sensor',
@@ -1201,10 +1201,9 @@ if (surfrackVideo) {
 
 const sections = {
   hero: document.getElementById('act-hero'),
-  surfrack: document.getElementById('act-surfrack'),
-  roca: document.getElementById('act-roca'),
-  bolet: document.getElementById('act-bolet'),
   naval: document.getElementById('act-naval'),
+  lamps: document.getElementById('act-lamps'),
+  surfrack: document.getElementById('act-surfrack'),
   eclipse: document.getElementById('act-eclipse'),
   software: document.getElementById('act-software'),
 };
@@ -1247,6 +1246,13 @@ function setAccordionState(targetItem, forceOpen = null) {
     const panel = item.querySelector('.accordion-panel');
     if (trigger) trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
     if (panel) panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+    if (surfrackVideo && item.id === 'act-surfrack') {
+      if (shouldOpen && !prefersReducedMotion) {
+        surfrackVideo.play().catch(() => {});
+      } else {
+        surfrackVideo.pause();
+      }
+    }
   });
 
   refreshAccordionMarks();
@@ -2463,23 +2469,21 @@ function getLiveMarks() {
   };
   const eclipseRect = sections.eclipse.getBoundingClientRect();
   const eclipseTop = eclipseRect.top + sy;
-  const surfrackMark = Math.max(1, centerOf(sections.surfrack));
-  const rocaMark = Math.max(surfrackMark + 1, centerOf(sections.roca));
-  const boletMark = Math.max(rocaMark + 1, centerOf(sections.bolet));
-  const navalMark = Math.max(boletMark + 1, centerOf(sections.naval));
+  const navalMark = Math.max(1, centerOf(sections.naval));
+  const surfrackMark = Math.max(navalMark + 1, centerOf(sections.surfrack));
+  const lampsMark = Math.max(surfrackMark + 1, centerOf(sections.lamps));
   const eclipseApproachMark = collectionSection
-    ? Math.max(navalMark + 1, eclipseTop - vh)
-    : navalMark + 1;
+    ? Math.max(lampsMark + 1, eclipseTop - vh)
+    : lampsMark + 1;
   const eclipseCenterMark = Math.max(
     eclipseApproachMark + 1,
     eclipseTop + eclipseRect.height * 0.5 - vh * 0.5
   );
   return {
     hero: 0,
-    surfrack: surfrackMark,
-    roca: rocaMark,
-    bolet: boletMark,
     naval: navalMark,
+    surfrack: surfrackMark,
+    lamps: lampsMark,
     eclipseApproach: eclipseApproachMark,
     eclipseCenter: eclipseCenterMark,
     eclipseStart: eclipseTop - vh * 0.35,
@@ -2489,13 +2493,12 @@ function getLiveMarks() {
 }
 
 function computeStageCoord(y, m) {
-  if (y <= m.surfrack) return clamp(y / Math.max(1, m.surfrack), 0, 1);
-  if (y <= m.roca) return 1 + clamp((y - m.surfrack) / Math.max(1, m.roca - m.surfrack), 0, 1);
-  if (y <= m.bolet) return 2 + clamp((y - m.roca) / Math.max(1, m.bolet - m.roca), 0, 1);
-  if (y <= m.naval) return 3 + clamp((y - m.bolet) / Math.max(1, m.naval - m.bolet), 0, 1);
-  if (y <= m.eclipseApproach) return 4;
-  if (y <= m.eclipseCenter) return 4 + clamp((y - m.eclipseApproach) / Math.max(1, m.eclipseCenter - m.eclipseApproach), 0, 1);
-  return 5;
+  if (y <= m.naval) return clamp(y / Math.max(1, m.naval), 0, 1);
+  if (y <= m.surfrack) return 1 + clamp((y - m.naval) / Math.max(1, m.surfrack - m.naval), 0, 1);
+  if (y <= m.lamps) return 2 + clamp((y - m.surfrack) / Math.max(1, m.lamps - m.surfrack), 0, 1);
+  if (y <= m.eclipseApproach) return 3;
+  if (y <= m.eclipseCenter) return 3 + clamp((y - m.eclipseApproach) / Math.max(1, m.eclipseCenter - m.eclipseApproach), 0, 1);
+  return 4;
 }
 
 function onResize() {
@@ -2521,7 +2524,6 @@ function sampleOrbPose(stage, isMobile, viewportH) {
     [-0.58, 1.48, 0.19],
     [0.47, 1.48, 0.19],
     [-0.65, 1.48, 0.19],
-    [0.47, 1.48, 0.19],
     [0.0, 0.0, 1.35],
   ];
   const mob = [
@@ -2529,12 +2531,11 @@ function sampleOrbPose(stage, isMobile, viewportH) {
     [1.25, 2.05, 0.18],
     [-1.25, 2.05, 0.18],
     [1.25, 2.05, 0.18],
-    [-1.25, 2.05, 0.18],
     [0.0, 0.0, 1.15],
   ];
   const pts = isMobile ? mob : desk;
-  const s = clamp(stage, 0, 5);
-  const i = Math.min(4, Math.floor(s));
+  const s = clamp(stage, 0, 4);
+  const i = Math.min(3, Math.floor(s));
   const f = smoothstep(0, 1, s - i);
   return {
     x: lerp(pts[i][0], pts[i + 1][0], f),
@@ -2770,8 +2771,8 @@ function animate(now) {
   // Rail & Nav active state
   const globalPct = clamp(rawScrollY / m.maxScroll, 0, 1);
   if (railFill) railFill.style.height = `${(globalPct * 100).toFixed(1)}%`;
-  const activeAct = navEclipseT > 0.5 ? 5 : Math.round(clamp(navStage, 0, 4));
-  if (railCode) railCode.textContent = `0${activeAct} / 05`;
+  const activeAct = navEclipseT > 0.5 ? 4 : Math.round(clamp(navStage, 0, 3));
+  if (railCode) railCode.textContent = `0${activeAct} / 04`;
   navButtons.forEach((b) => {
     const match = Number(b.dataset.act) === activeAct;
     if (match) b.classList.add('is-active');

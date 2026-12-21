@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=41" />
+  <link rel="stylesheet" href="styles.css?v=43" />
 
   <script type="importmap">
     {
@@ -71,11 +71,10 @@
 
     <nav class="nav-links" aria-label="Navigation">
       <button class="nav-link is-active" data-scroll-to="#act-hero" data-act="0" data-i18n="nav.origin">00 · Origen</button>
-      <button class="nav-link" data-scroll-to="#act-surfrack" data-act="1" data-i18n="nav.surfrack">01 · Surfrack</button>
-      <button class="nav-link" data-scroll-to="#act-roca" data-act="2" data-i18n="nav.roca">02 · Roca de Foc</button>
-      <button class="nav-link" data-scroll-to="#act-bolet" data-act="3" data-i18n="nav.bolet">03 · Bolet Lamp</button>
-      <button class="nav-link" data-scroll-to="#act-naval" data-act="4" data-i18n="nav.naval">04 · Naval</button>
-      <button class="nav-link" data-scroll-to="#act-software" data-act="5" data-i18n="nav.software">05 · Software e IA</button>
+      <button class="nav-link" data-scroll-to="#act-naval" data-act="1" data-i18n="nav.naval">01 · Naval</button>
+      <button class="nav-link" data-scroll-to="#act-surfrack" data-act="2" data-i18n="nav.surfrack">02 · Surfrack</button>
+      <button class="nav-link" data-scroll-to="#act-lamps" data-act="3" data-i18n="nav.lamps">03 · Lámparas</button>
+      <button class="nav-link" data-scroll-to="#act-software" data-act="4" data-i18n="nav.software">04 · Software e IA</button>
     </nav>
 
     <div class="nav-right-controls">
@@ -101,11 +100,10 @@
   <!-- Compact Mobile Navigation Drawer -->
   <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navegación móvil" aria-hidden="true">
     <button class="mobile-nav-link is-active" type="button" data-scroll-to="#act-hero" data-act="0" data-i18n="nav.origin">00 · Origen</button>
-    <button class="mobile-nav-link" type="button" data-scroll-to="#act-surfrack" data-act="1" data-i18n="nav.surfrack">01 · Surfrack</button>
-    <button class="mobile-nav-link" type="button" data-scroll-to="#act-roca" data-act="2" data-i18n="nav.roca">02 · Roca de Foc</button>
-    <button class="mobile-nav-link" type="button" data-scroll-to="#act-bolet" data-act="3" data-i18n="nav.bolet">03 · Bolet Lamp</button>
-    <button class="mobile-nav-link" type="button" data-scroll-to="#act-naval" data-act="4" data-i18n="nav.naval">04 · Naval</button>
-    <button class="mobile-nav-link" type="button" data-scroll-to="#act-software" data-act="5" data-i18n="nav.software">05 · Software e IA</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-naval" data-act="1" data-i18n="nav.naval">01 · Naval</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-surfrack" data-act="2" data-i18n="nav.surfrack">02 · Surfrack</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-lamps" data-act="3" data-i18n="nav.lamps">03 · Lámparas</button>
+    <button class="mobile-nav-link" type="button" data-scroll-to="#act-software" data-act="4" data-i18n="nav.software">04 · Software e IA</button>
     <button type="button" class="mobile-nav-cta" data-open-contact="proyecto" data-i18n="nav.cta">Iniciar proyecto ↗</button>
   </nav>
 
@@ -114,7 +112,7 @@
     <div class="rail-track">
       <div class="rail-fill" id="rail-fill"></div>
     </div>
-    <span class="rail-code" id="rail-code">00 / 05</span>
+    <span class="rail-code" id="rail-code">00 / 04</span>
   </aside>
 
   <!-- Scrollable Editorial Storytelling -->
@@ -141,7 +139,7 @@
           </p>
         </div>
 
-        <button class="scroll-cue" data-scroll-to="#act-surfrack" type="button">
+        <button class="scroll-cue" data-scroll-to="#act-naval" type="button">
           <span class="mono-tag" data-i18n="hero.cue">EXPLORAR LA OBRA</span>
           <span class="cue-arrow">↓</span>
         </button>
@@ -149,262 +147,22 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 1 · SURFRACK — LÍQUIDO CONVERTIDO EN ESTRUCTURA
-         ========================================================= -->
-    <section class="chapter chapter-editorial layout-split" id="act-surfrack" data-act="1">
-      <div class="editorial-shell">
-        <div class="editorial-copy-col">
-          <span class="mono-tag" data-i18n="surfrack.kicker">01 / DISEÑO INDUSTRIAL · CAD 3D</span>
-          <h2 class="chapter-title">Surfrack</h2>
-          <p class="editorial-lead" data-i18n-html="surfrack.lead">
-            <strong>Líquido convertido en estructura.</strong> Un soporte vertical escultórico impreso en 3D
-            con base fluida anti-vuelco, pensado para sostener una tabla 5'10" como una pieza de galería.
-          </p>
-
-          <div class="inline-specs">
-            <div>
-              <span class="spec-k" data-i18n="surfrack.spec1K">GEOMETRÍA</span>
-              <span class="spec-v" data-i18n="surfrack.spec1V">Tres quillas thruster · 2 piezas ensamblables</span>
-            </div>
-            <div>
-              <span class="spec-k" data-i18n="surfrack.spec2K">PROCESO</span>
-              <span class="spec-v" data-i18n="surfrack.spec2V">CAD paramétrico · Impresión 3D Bambu P1S</span>
-            </div>
-          </div>
-
-          <div class="editorial-thumbs">
-            <figure
-              class="thumb-item"
-              data-lightbox="assets/images/surfrack-tabla.webp"
-              data-caption-es="Surfrack v2 · Tabla 5'10&quot; en equilibrio vertical sobre parquet"
-              data-caption-en="Surfrack v2 · 5'10&quot; surfboard in vertical balance on wood floor"
-            >
-              <img src="assets/images/surfrack-tabla.webp" alt="Surfrack" loading="lazy" />
-              <figcaption data-i18n="surfrack.thumb1">En uso · 5'10" ↗</figcaption>
-            </figure>
-            <figure
-              class="thumb-item"
-              data-lightbox="assets/images/surfrack-splash.webp"
-              data-caption-es="Surfrack v2 · Detalle de la base líquida anti-vuelco"
-              data-caption-en="Surfrack v2 · Fluid anti-tip base detail"
-            >
-              <img src="assets/images/surfrack-splash.webp" alt="Surfrack detail" loading="lazy" />
-              <figcaption data-i18n="surfrack.thumb2">Base líquida ↗</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="editorial-visual-col">
-          <div
-            class="surfrack-reel-showcase"
-            data-lightbox="assets/images/surfrack-render.webp"
-            data-caption-es="Surfrack v2 · Render 360° de estudio negro mate"
-            data-caption-en="Surfrack v2 · Matte black 360° studio render"
-          >
-            <video
-              id="surfrack-video"
-              src="assets/video/surfrack-360.mp4"
-              poster="assets/images/surfrack-render.webp"
-              muted
-              loop
-              playsinline
-              preload="none"
-            ></video>
-            <span class="visual-caption mono-tag" data-i18n="surfrack.reelCaption">RENDER 360° REAL · NEGRO MATE</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         CHAPTERS 2–4 · ARCHIVO FÍSICO — ACORDEÓN EDITORIAL
+         CHAPTERS 1–3 · PROYECTOS FÍSICOS — ACORDEÓN EDITORIAL
          ========================================================= -->
     <section
       class="chapter chapter-archive"
       id="act-archive"
-      aria-label="Más proyectos físicos"
+      aria-label="Proyectos físicos"
       data-i18n-aria-label="archive.ariaSection"
     >
       <div class="archive-shell">
         <div class="archive-header">
-          <span class="mono-tag" data-i18n="archive.kicker">02 — 04 · MÁS PROYECTOS FÍSICOS</span>
+          <span class="mono-tag" data-i18n="archive.kicker">01 — 03 · PROYECTOS FÍSICOS</span>
         </div>
 
         <div class="editorial-accordion" id="physical-accordion">
-          <!-- 02 · ROCA DE FOC -->
-          <article class="accordion-item" id="act-roca" data-act="2">
-            <h2 class="accordion-heading">
-              <button
-                type="button"
-                class="accordion-trigger"
-                id="accordion-trigger-roca"
-                aria-expanded="false"
-                aria-controls="accordion-panel-roca"
-              >
-                <span class="accordion-left">
-                  <span class="accordion-num">02</span>
-                  <span class="accordion-title-group">
-                    <span class="accordion-title">Roca de Foc</span>
-                    <span class="accordion-summary" data-i18n="roca.summary">Iluminación escultórica · PLA 3D · 50 €</span>
-                  </span>
-                </span>
-                <span class="accordion-right">
-                  <span class="accordion-thumb" aria-hidden="true">
-                    <img src="assets/images/roca-de-foc.webp" alt="" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="accordion-icon" aria-hidden="true"></span>
-                </span>
-              </button>
-            </h2>
-
-            <div
-              class="accordion-panel"
-              id="accordion-panel-roca"
-              role="region"
-              aria-labelledby="accordion-trigger-roca"
-              aria-hidden="true"
-            >
-              <div class="accordion-panel-inner">
-                <div class="accordion-body">
-                  <div class="accordion-copy-col">
-                    <span class="mono-tag" data-i18n="roca.kicker">02 / LUZ ESCULPIDA · BAJO PEDIDO · 50 €</span>
-                    <p class="editorial-lead" data-i18n="roca.lead">
-                      Cinco pétalos orgánicos impresos en 3D en PLA que envuelven una esfera de luz cálida
-                      y proyectan sombras vivas sobre la arquitectura.
-                    </p>
-
-                    <div class="inline-specs">
-                      <div>
-                        <span class="spec-k" data-i18n="roca.spec1K">FABRICACIÓN</span>
-                        <span class="spec-v" data-i18n="roca.spec1V">Impresa en 3D en PLA tono hueso mate</span>
-                      </div>
-                      <div>
-                        <span class="spec-k" data-i18n="roca.spec2K">DISPONIBILIDAD</span>
-                        <span class="spec-v" data-i18n="roca.spec2V">Bajo pedido sin pago previo · 50 €</span>
-                      </div>
-                    </div>
-
-                    <div class="editorial-actions">
-                      <button
-                        type="button"
-                        class="btn-ink"
-                        data-open-reserve="roca"
-                        data-i18n="roca.ctaReserve"
-                      >
-                        Solicitar pieza (50 €)
-                      </button>
-                      <button
-                        type="button"
-                        class="btn-outline-ink"
-                        data-lightbox="assets/images/roca-de-foc.webp"
-                        data-caption-es="Roca de Foc · Lámpara impresa en 3D en PLA · Reserva abierta 50 €"
-                        data-caption-en="Roca de Foc · 3D-printed PLA lamp · Open for reservations €50"
-                        data-i18n="roca.cta"
-                      >
-                        Ver a pantalla completa ↗
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="accordion-visual-col">
-                    <figure
-                      class="hero-gallery-print accordion-gallery-print warm-aura"
-                      data-lightbox="assets/images/roca-de-foc.webp"
-                      data-caption-es="Roca de Foc · Ambiente interior cálido (PLA impreso en 3D · 50 €)"
-                      data-caption-en="Roca de Foc · Warm interior lighting (3D-printed PLA · €50)"
-                    >
-                      <img src="assets/images/roca-de-foc.webp" alt="Roca de Foc" loading="lazy" />
-                    </figure>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03 · BOLET LAMP -->
-          <article class="accordion-item" id="act-bolet" data-act="3">
-            <h2 class="accordion-heading">
-              <button
-                type="button"
-                class="accordion-trigger"
-                id="accordion-trigger-bolet"
-                aria-expanded="false"
-                aria-controls="accordion-panel-bolet"
-              >
-                <span class="accordion-left">
-                  <span class="accordion-num">03</span>
-                  <span class="accordion-title-group">
-                    <span class="accordion-title">Bolet Lamp</span>
-                    <span class="accordion-summary" data-i18n="bolet.summary">Biomaterial · Micelio</span>
-                  </span>
-                </span>
-                <span class="accordion-right">
-                  <span class="accordion-thumb" aria-hidden="true">
-                    <img src="assets/images/bolet-lamp.jpg" alt="" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="accordion-icon" aria-hidden="true"></span>
-                </span>
-              </button>
-            </h2>
-
-            <div
-              class="accordion-panel"
-              id="accordion-panel-bolet"
-              role="region"
-              aria-labelledby="accordion-trigger-bolet"
-              aria-hidden="true"
-            >
-              <div class="accordion-panel-inner">
-                <div class="accordion-body">
-                  <div class="accordion-copy-col">
-                    <span class="mono-tag" data-i18n="bolet.kicker">03 / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS</span>
-                    <p class="editorial-lead" data-i18n="bolet.lead">
-                      Lámpara circular 100% biodegradable cultivada en micelio orgánico dentro de moldes 3D a medida.
-                      Se enciende y regula pasando la mano, sin tocar el material.
-                    </p>
-
-                    <div class="inline-specs">
-                      <div>
-                        <span class="spec-k" data-i18n="bolet.spec1K">INTERACCIÓN</span>
-                        <span class="spec-v" data-i18n="bolet.spec1V">Sensor de proximidad sin contacto integrado</span>
-                      </div>
-                      <div>
-                        <span class="spec-k" data-i18n="bolet.spec2K">INGENIERÍA</span>
-                        <span class="spec-v" data-i18n="bolet.spec2V">Moldes 3D de densidad variable · encastres snap-fit</span>
-                      </div>
-                    </div>
-
-                    <div class="editorial-actions">
-                      <button
-                        type="button"
-                        class="btn-outline-ink"
-                        data-lightbox="assets/images/bolet-lamp.jpg"
-                        data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio y sensor sin contacto"
-                        data-caption-en="Bolet Lamp · Real photograph of mycelium prototype and contactless sensor"
-                        data-i18n="bolet.cta"
-                      >
-                        Ver fotografía real ↗
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="accordion-visual-col">
-                    <figure
-                      class="hero-gallery-print accordion-gallery-print warm-aura"
-                      data-lightbox="assets/images/bolet-lamp.jpg"
-                      data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio con sensor gestual"
-                      data-caption-en="Bolet Lamp · Real photograph of mycelium prototype with gesture sensor"
-                    >
-                      <img src="assets/images/bolet-lamp.jpg" alt="Bolet Lamp" loading="lazy" />
-                    </figure>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04 · NAVAL SYSTEMS -->
-          <article class="accordion-item" id="act-naval" data-act="4">
+          <!-- 01 · SISTEMAS NAVALES -->
+          <article class="accordion-item" id="act-naval" data-act="1">
             <h2 class="accordion-heading">
               <button
                 type="button"
@@ -414,7 +172,7 @@
                 aria-controls="accordion-panel-naval"
               >
                 <span class="accordion-left">
-                  <span class="accordion-num">04</span>
+                  <span class="accordion-num">01</span>
                   <span class="accordion-title-group">
                     <span class="accordion-title" data-i18n="naval.title">Sistemas navales</span>
                     <span class="accordion-summary" data-i18n="naval.summary">+45 barcos · Bajo NDA</span>
@@ -439,7 +197,7 @@
               <div class="accordion-panel-inner">
                 <div class="accordion-body">
                   <div class="accordion-copy-col">
-                    <span class="mono-tag" data-i18n="naval.kicker">04 / PRODUCCIÓN EN SERIE · +45 BARCOS · BAJO NDA</span>
+                    <span class="mono-tag" data-i18n="naval.kicker">01 / PRODUCCIÓN EN SERIE · +45 BARCOS · BAJO NDA</span>
                     <p class="editorial-lead" data-i18n-html="naval.lead">
                       <strong>Del CAD al astillero.</strong> Sistemas electromecánicos interiores, consolas y bastidores de electrónica
                       en chapa marina 5083, diseñados y producidos en serie para más de 45 embarcaciones.
@@ -498,6 +256,251 @@
                     >
                       <img src="assets/images/naval-vessel-nda.jpg" alt="Embarcación" loading="lazy" />
                     </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · SURFRACK -->
+          <article class="accordion-item" id="act-surfrack" data-act="2">
+            <h2 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="accordion-trigger-surfrack"
+                aria-expanded="false"
+                aria-controls="accordion-panel-surfrack"
+              >
+                <span class="accordion-left">
+                  <span class="accordion-num">02</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Surfrack</span>
+                    <span class="accordion-summary" data-i18n="surfrack.summary">Diseño industrial · CAD 3D</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="accordion-thumb" aria-hidden="true">
+                    <img src="assets/images/surfrack-render.webp" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="accordion-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+            </h2>
+
+            <div
+              class="accordion-panel"
+              id="accordion-panel-surfrack"
+              role="region"
+              aria-labelledby="accordion-trigger-surfrack"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                <div class="accordion-body">
+                  <div class="accordion-copy-col">
+                    <span class="mono-tag" data-i18n="surfrack.kicker">02 / DISEÑO INDUSTRIAL · CAD 3D</span>
+                    <p class="editorial-lead" data-i18n-html="surfrack.lead">
+                      <strong>Líquido convertido en estructura.</strong> Un soporte vertical escultórico impreso en 3D
+                      con base fluida anti-vuelco, pensado para sostener una tabla 5'10" como una pieza de galería.
+                    </p>
+
+                    <div class="inline-specs">
+                      <div>
+                        <span class="spec-k" data-i18n="surfrack.spec1K">GEOMETRÍA</span>
+                        <span class="spec-v" data-i18n="surfrack.spec1V">Tres quillas thruster · 2 piezas ensamblables</span>
+                      </div>
+                      <div>
+                        <span class="spec-k" data-i18n="surfrack.spec2K">PROCESO</span>
+                        <span class="spec-v" data-i18n="surfrack.spec2V">CAD paramétrico · Impresión 3D Bambu P1S</span>
+                      </div>
+                    </div>
+
+                    <div class="editorial-thumbs">
+                      <figure
+                        class="thumb-item"
+                        data-lightbox="assets/images/surfrack-tabla.webp"
+                        data-caption-es="Surfrack v2 · Tabla 5'10&quot; en equilibrio vertical sobre parquet"
+                        data-caption-en="Surfrack v2 · 5'10&quot; surfboard in vertical balance on wood floor"
+                      >
+                        <img src="assets/images/surfrack-tabla.webp" alt="Surfrack" loading="lazy" />
+                        <figcaption data-i18n="surfrack.thumb1">En uso · 5'10" ↗</figcaption>
+                      </figure>
+                      <figure
+                        class="thumb-item"
+                        data-lightbox="assets/images/surfrack-splash.webp"
+                        data-caption-es="Surfrack v2 · Detalle de la base líquida anti-vuelco"
+                        data-caption-en="Surfrack v2 · Fluid anti-tip base detail"
+                      >
+                        <img src="assets/images/surfrack-splash.webp" alt="Surfrack detail" loading="lazy" />
+                        <figcaption data-i18n="surfrack.thumb2">Base líquida ↗</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <div class="accordion-visual-col">
+                    <div
+                      class="surfrack-reel-showcase accordion-gallery-print"
+                      data-lightbox="assets/images/surfrack-render.webp"
+                      data-caption-es="Surfrack v2 · Render 360° de estudio negro mate"
+                      data-caption-en="Surfrack v2 · Matte black 360° studio render"
+                    >
+                      <video
+                        id="surfrack-video"
+                        src="assets/video/surfrack-360.mp4"
+                        poster="assets/images/surfrack-render.webp"
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                      ></video>
+                      <span class="visual-caption mono-tag" data-i18n="surfrack.reelCaption">RENDER 360° REAL · NEGRO MATE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · LÁMPARAS DE AUTOR (BOLET LAMP + ROCA DE FOC) -->
+          <article class="accordion-item" id="act-lamps" data-act="3">
+            <h2 class="accordion-heading">
+              <button
+                type="button"
+                class="accordion-trigger"
+                id="accordion-trigger-lamps"
+                aria-expanded="false"
+                aria-controls="accordion-panel-lamps"
+              >
+                <span class="accordion-left">
+                  <span class="accordion-num">03</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title" data-i18n="lamps.title">Lámparas de autor</span>
+                    <span class="accordion-summary" data-i18n="lamps.summary">Bolet Lamp · Roca de Foc</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="accordion-thumb-pair" aria-hidden="true">
+                    <span class="accordion-thumb">
+                      <img src="assets/images/bolet-lamp.jpg" alt="" loading="lazy" decoding="async" />
+                    </span>
+                    <span class="accordion-thumb">
+                      <img src="assets/images/roca-de-foc.webp" alt="" loading="lazy" decoding="async" />
+                    </span>
+                  </span>
+                  <span class="accordion-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+            </h2>
+
+            <div
+              class="accordion-panel"
+              id="accordion-panel-lamps"
+              role="region"
+              aria-labelledby="accordion-trigger-lamps"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                <div class="accordion-lamps-stack">
+                  <!-- 03.A · BOLET LAMP -->
+                  <div class="accordion-body lamp-entry">
+                    <div class="accordion-copy-col">
+                      <span class="mono-tag" data-i18n="bolet.kicker">03.A / MATERIA VIVA · I+D BIOMATERIALES · PAÍSES BAJOS</span>
+                      <h3 class="lamp-entry-title">Bolet Lamp</h3>
+                      <p class="editorial-lead" data-i18n="bolet.lead">
+                        Lámpara circular 100% biodegradable cultivada en micelio orgánico dentro de moldes 3D a medida.
+                        Se enciende y regula pasando la mano, sin tocar el material.
+                      </p>
+
+                      <div class="inline-specs">
+                        <div>
+                          <span class="spec-k" data-i18n="bolet.spec1K">INTERACCIÓN</span>
+                          <span class="spec-v" data-i18n="bolet.spec1V">Sensor de proximidad sin contacto integrado</span>
+                        </div>
+                        <div>
+                          <span class="spec-k" data-i18n="bolet.spec2K">INGENIERÍA</span>
+                          <span class="spec-v" data-i18n="bolet.spec2V">Moldes 3D de densidad variable · encastres snap-fit</span>
+                        </div>
+                      </div>
+
+                      <div class="editorial-actions">
+                        <button
+                          type="button"
+                          class="btn-outline-ink"
+                          data-lightbox="assets/images/bolet-lamp.jpg"
+                          data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio y sensor sin contacto"
+                          data-caption-en="Bolet Lamp · Real photograph of mycelium prototype and contactless sensor"
+                          data-i18n="bolet.cta"
+                        >
+                          Ver fotografía real ↗
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="accordion-visual-col">
+                      <figure
+                        class="hero-gallery-print accordion-gallery-print warm-aura"
+                        data-lightbox="assets/images/bolet-lamp.jpg"
+                        data-caption-es="Bolet Lamp · Fotografía real del prototipo de micelio con sensor gestual"
+                        data-caption-en="Bolet Lamp · Real photograph of mycelium prototype with gesture sensor"
+                      >
+                        <img src="assets/images/bolet-lamp.jpg" alt="Bolet Lamp" loading="lazy" />
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 03.B · ROCA DE FOC -->
+                  <div class="accordion-body lamp-entry">
+                    <div class="accordion-copy-col">
+                      <span class="mono-tag" data-i18n="roca.kicker">03.B / LUZ ESCULPIDA · BAJO PEDIDO · 100 €</span>
+                      <h3 class="lamp-entry-title">Roca de Foc</h3>
+                      <p class="editorial-lead" data-i18n="roca.lead">
+                        Cinco pétalos orgánicos impresos en 3D en PLA que envuelven una esfera de luz cálida
+                        y proyectan sombras vivas sobre la arquitectura.
+                      </p>
+
+                      <div class="inline-specs">
+                        <div>
+                          <span class="spec-k" data-i18n="roca.spec1K">FABRICACIÓN</span>
+                          <span class="spec-v" data-i18n="roca.spec1V">Impresa en 3D en PLA tono hueso mate</span>
+                        </div>
+                        <div>
+                          <span class="spec-k" data-i18n="roca.spec2K">DISPONIBILIDAD</span>
+                          <span class="spec-v" data-i18n="roca.spec2V">Bajo pedido sin pago previo · 100 €</span>
+                        </div>
+                      </div>
+
+                      <div class="editorial-actions">
+                        <button
+                          type="button"
+                          class="btn-ink"
+                          data-open-reserve="roca"
+                          data-i18n="roca.ctaReserve"
+                        >
+                          Solicitar pieza (100 €)
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline-ink"
+                          data-lightbox="assets/images/roca-de-foc.webp"
+                          data-caption-es="Roca de Foc · Lámpara impresa en 3D en PLA · Reserva abierta 100 €"
+                          data-caption-en="Roca de Foc · 3D-printed PLA lamp · Open for reservations €100"
+                          data-i18n="roca.cta"
+                        >
+                          Ver a pantalla completa ↗
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="accordion-visual-col">
+                      <figure
+                        class="hero-gallery-print accordion-gallery-print warm-aura"
+                        data-lightbox="assets/images/roca-de-foc.webp"
+                        data-caption-es="Roca de Foc · Ambiente interior cálido (PLA impreso en 3D · 100 €)"
+                        data-caption-en="Roca de Foc · Warm interior lighting (3D-printed PLA · €100)"
+                      >
+                        <img src="assets/images/roca-de-foc.webp" alt="Roca de Foc" loading="lazy" />
+                      </figure>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -572,7 +575,7 @@
     <!-- =========================================================
          CHAPTER 4.5 · EL GIRO (A → Z) — LA MITAD OSCURA INUNDA LA PANTALLA
          ========================================================= -->
-    <section class="chapter chapter-eclipse" id="act-eclipse" data-act="4.5">
+    <section class="chapter chapter-eclipse" id="act-eclipse" data-act="3.5">
       <div class="eclipse-statement">
         <span class="mono-tag" data-i18n="eclipse.kicker">EL GIRO · A → Z</span>
         <h2 data-i18n-html="eclipse.title">La misma disciplina.<br /><em>En software e IA.</em></h2>
@@ -585,7 +588,7 @@
     <!-- =========================================================
          CHAPTER 4 · ESPACIO OSCURO — SOFTWARE & IA (PROMETEOS + APPS)
          ========================================================= -->
-    <section class="chapter chapter-software" id="act-software" data-act="5">
+    <section class="chapter chapter-software" id="act-software" data-act="4">
       <!-- PROMETEOS & LOCALIDE MONOLITH CARD (AT TOP OF SOFTWARE & AI) -->
       <div class="prometeos-monolith prometeos-in-dark" id="act-prometeos">
         <div class="prometeos-top-row">
@@ -1089,6 +1092,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=44"></script>
+  <script type="module" src="app.js?v=46"></script>
 </body>
 </html>
