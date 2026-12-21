@@ -8,8 +8,10 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 /* ---------- Reserve Products Config ---------- */
 const COLUMNA_CONFIG = {
-  // Endpoint real de FormSubmit (recuperado de wt_roca/js/config.js)
-  formEndpoint: 'https://formsubmit.co/ajax/azdisseny.sl@gmail.com',
+  // Endpoint oficial de Web3Forms
+  formEndpoint: 'https://api.web3forms.com/submit',
+  web3formsKey: '1bc0e67d-793a-4735-b4d4-1b2bd1dc4a83',
+  formTimeoutMs: 10000,
   // Pega aquí el enlace público de MakerWorld cuando esté publicado (si está vacío se muestra "próximamente")
   makerworldUrl: '',
 };
@@ -481,7 +483,7 @@ const I18N = {
     'reserve.consentPrefix': 'Consiento el tratamiento de mis datos según la',
     'reserve.privacyLink': 'Política de Privacidad',
     'reserve.consentAnd': 'y he leído las',
-    'reserve.rgpd': 'Responsable: A-Z DISSENY, SL (NIF B60369329). Finalidad: gestionar tu solicitud y escribirte por WhatsApp o correo. Envío mediante FormSubmit.co.',
+    'reserve.rgpd': 'Responsable: A-Z DISSENY, SL (NIF B60369329). Finalidad: gestionar tu solicitud y escribirte por WhatsApp o correo. Envío mediante Web3Forms.',
     'reserve.submit': 'Solicitar pieza',
     'reserve.sending': 'Enviando...',
     'reserve.success': 'Solicitud enviada. Te escribiremos pronto por WhatsApp para confirmar envío y plazo.',
@@ -496,7 +498,7 @@ const I18N = {
     'contact.typeOther': 'Otro / Consulta general',
     'contact.message': 'Mensaje',
     'contact.messagePh': 'Describe tu idea, plazos o cualquier detalle útil...',
-    'contact.rgpd': 'Responsable: A-Z DISSENY, SL (NIF B60369329). Finalidad: responder a tu consulta y preparar propuesta si aplica. Envío mediante FormSubmit.co.',
+    'contact.rgpd': 'Responsable: A-Z DISSENY, SL (NIF B60369329). Finalidad: responder a tu consulta y preparar propuesta si aplica. Envío mediante Web3Forms.',
     'contact.submit': 'Enviar mensaje',
     'contact.success': 'Mensaje enviado. Te responderemos pronto por correo o teléfono.',
     'contact.error': 'No se ha podido enviar el mensaje. Escríbenos a azdisseny.sl@gmail.com o llama al +34 626 497 263.',
@@ -688,7 +690,7 @@ const I18N = {
     'reserve.consentPrefix': 'I consent to my data being processed under the',
     'reserve.privacyLink': 'Privacy Policy',
     'reserve.consentAnd': 'and have read the',
-    'reserve.rgpd': 'Controller: A-Z DISSENY, SL (NIF B60369329). Purpose: manage your request and message you via WhatsApp or email. Sent via FormSubmit.co.',
+    'reserve.rgpd': 'Controller: A-Z DISSENY, SL (NIF B60369329). Purpose: manage your request and message you via WhatsApp or email. Sent via Web3Forms.',
     'reserve.submit': 'Request piece',
     'reserve.sending': 'Sending...',
     'reserve.success': 'Request sent. We will message you shortly on WhatsApp to confirm shipping and timeline.',
@@ -703,7 +705,7 @@ const I18N = {
     'contact.typeOther': 'Other / General inquiry',
     'contact.message': 'Message',
     'contact.messagePh': 'Describe your idea, timeline or any useful detail...',
-    'contact.rgpd': 'Controller: A-Z DISSENY, SL (NIF B60369329). Purpose: answer your inquiry and prepare a proposal if relevant. Sent via FormSubmit.co.',
+    'contact.rgpd': 'Controller: A-Z DISSENY, SL (NIF B60369329). Purpose: answer your inquiry and prepare a proposal if relevant. Sent via Web3Forms.',
     'contact.submit': 'Send message',
     'contact.success': 'Message sent. We will get back to you shortly by email or phone.',
     'contact.error': 'Your message could not be sent. Please email azdisseny.sl@gmail.com or call +34 626 497 263.',
@@ -1730,7 +1732,7 @@ const LEGAL = {
       <strong>Finalidad:</strong> Gestionar solicitudes de piezas, envíos y consultas por WhatsApp o correo electrónico.<br>
       <strong>Base jurídica:</strong> Consentimiento (Art. 6.1.a RGPD) y medidas precontractuales (Art. 6.1.b RGPD).<br>
       <strong>Conservación:</strong> Máximo 12 meses para solicitudes sin compra; 6 años si se emite factura.<br>
-      <strong>Destinatarios y transferencias:</strong> FormSubmit.co, Google (Gmail y Google Fonts), WhatsApp/Meta, GitHub Pages, jsDelivr, Cloudflare (solo DNS) y mensajería si se confirma envío.<br>
+      <strong>Destinatarios y transferencias:</strong> Web3Forms, Google (Gmail y Google Fonts), WhatsApp/Meta, GitHub Pages, jsDelivr, Cloudflare (solo DNS) y mensajería si se confirma envío.<br>
       <strong>Derechos:</strong> Acceso, rectificación, supresión, oposición, limitación y portabilidad en <a href="mailto:azdisseny.sl@gmail.com">azdisseny.sl@gmail.com</a>, y reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">AEPD</a>.</p>
       <p><a href="privacidad.html" target="_blank" rel="noopener noreferrer">Leer Política de Privacidad completa ↗</a></p>`,
     cookies: `<h3>Política de cookies</h3>
@@ -1749,7 +1751,7 @@ const LEGAL = {
       <strong>Purpose:</strong> Handle piece requests, shipping quotes and inquiries via WhatsApp or email.<br>
       <strong>Legal basis:</strong> Consent (Art. 6.1.a GDPR) and pre-contractual measures (Art. 6.1.b GDPR).<br>
       <strong>Retention:</strong> Up to 12 months for inquiries without purchase; 6 years if invoiced.<br>
-      <strong>Processors &amp; transfers:</strong> FormSubmit.co, Google (Gmail &amp; Google Fonts), WhatsApp/Meta, GitHub Pages, jsDelivr, Cloudflare (DNS only) and courier if shipped.<br>
+      <strong>Processors &amp; transfers:</strong> Web3Forms, Google (Gmail &amp; Google Fonts), WhatsApp/Meta, GitHub Pages, jsDelivr, Cloudflare (DNS only) and courier if shipped.<br>
       <strong>Rights:</strong> Access, rectification, erasure, objection, restriction and portability at <a href="mailto:azdisseny.sl@gmail.com">azdisseny.sl@gmail.com</a>, plus complaint before the <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">AEPD</a>.</p>
       <p><a href="privacidad.html" target="_blank" rel="noopener noreferrer">Read full Privacy Policy ↗</a></p>`,
     cookies: `<h3>Cookies policy</h3>
@@ -1904,6 +1906,39 @@ if (contactModal) {
   });
 }
 
+async function submitToWeb3Forms(formEl, meta) {
+  const raw = Object.fromEntries(new FormData(formEl));
+  if (raw._honey) return { success: true };
+  delete raw._honey;
+
+  const payload = {
+    access_key: COLUMNA_CONFIG.web3formsKey,
+    from_name: 'azdisseny.com',
+    replyto: raw.email || '',
+    botcheck: false,
+    ...meta,
+    ...raw,
+  };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), COLUMNA_CONFIG.formTimeoutMs);
+  try {
+    const res = await fetch(COLUMNA_CONFIG.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success !== true) {
+      throw new Error(data.message || 'HTTP ' + res.status);
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 if (contactForm) {
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1914,23 +1949,12 @@ if (contactForm) {
     contactStatus.textContent = '';
     let sent = false;
     try {
-      const formData = Object.fromEntries(new FormData(contactForm));
-      const payload = {
-        _subject: `Nuevo proyecto (${formData.tipo_proyecto || 'Web'}) — azdisseny.com`,
-        _template: 'table',
+      const tipo = contactTypeSelect ? contactTypeSelect.value : 'Web';
+      await submitToWeb3Forms(contactForm, {
+        subject: `Nuevo proyecto (${tipo}) — azdisseny.com`,
         origen: 'Formulario de contacto azdisseny.com',
         idioma: currentLang,
-        ...formData,
-      };
-      const res = await fetch(COLUMNA_CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') {
-        throw new Error('HTTP ' + res.status);
-      }
       sent = true;
       contactStatus.textContent = dict['contact.success'];
       contactStatus.classList.add('is-success');
@@ -1948,7 +1972,7 @@ if (contactForm) {
 if (reserveForm) {
   reserveForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const dict = I18N[currentLang];
+    const dict = I18N[currentLang] || I18N.es;
     const prod = RESERVE_PRODUCTS[activeReserveProduct] || RESERVE_PRODUCTS.columna;
     reserveSubmit.disabled = true;
     reserveSubmit.textContent = dict['reserve.sending'];
@@ -1956,23 +1980,12 @@ if (reserveForm) {
     reserveStatus.textContent = '';
     let sent = false;
     try {
-      const payload = {
-        _subject: prod.subject,
-        _template: 'table',
+      await submitToWeb3Forms(reserveForm, {
+        subject: prod.subject,
         producto: prod.product,
         tipo: 'Reserva sin cobro online ni compromiso de compra',
         idioma: currentLang,
-        ...Object.fromEntries(new FormData(reserveForm)),
-      };
-      const res = await fetch(COLUMNA_CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') {
-        throw new Error('HTTP ' + res.status);
-      }
       sent = true;
       reserveStatus.textContent = dict['reserve.success'];
       reserveStatus.classList.add('is-success');
