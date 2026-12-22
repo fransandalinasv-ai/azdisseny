@@ -1962,7 +1962,8 @@ body.theme-dark .rail-track {
 }
 
 .prometeos-in-dark {
-  margin-bottom: 72px;
+  margin-top: 0;
+  margin-bottom: 16px;
   background: radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.07), transparent 45%), rgba(14, 16, 22, 0.72);
   box-shadow:
     0 34px 90px rgba(0, 0, 0, 0.65),
@@ -1976,12 +1977,12 @@ body.theme-dark .rail-track {
 .chapter-software {
   position: relative;
   color: var(--ink-dark);
-  padding: 36px 76px 56px 56px;
+  padding: 0 76px 56px 56px;
 }
 
 /* Escaparate de las 4 apps (recorrido horizontal 3D en negro) */
 .app-collection {
-  margin: 0 -76px 24px -56px;
+  margin: 0 -76px 72px -56px;
 }
 
 @media (min-width: 769px) {
@@ -1997,8 +1998,8 @@ body.theme-dark .rail-track {
 
 @media (max-width: 768px) {
   .app-collection {
-    margin: 0 -20px 16px -20px;
-    padding: 40px 0 36px;
+    margin: 0 -20px 48px -20px;
+    padding: 32px 0 28px;
   }
   .app-collection .collection-sticky {
     position: relative;
@@ -3194,9 +3195,9 @@ body.theme-dark .rail-track {
   .prometeos-shot { border-radius: 16px; }
   .prometeos-shot-bar { padding: 10px 12px; }
   .prometeos-shot-caption { padding: 11px 14px; font-size: 14px; }
-  .prometeos-in-dark { margin-bottom: 52px; }
-  .chapter-software { padding: 32px 20px 48px; }
-  .app-collection { margin: 0 -20px 16px -20px; }
+  .prometeos-in-dark { margin-top: 0; margin-bottom: 16px; }
+  .chapter-software { padding: 16px 20px 48px; }
+  .app-collection { margin: 0 -20px 48px -20px; }
   .app-showcase-head { margin-bottom: 24px; padding-bottom: 16px; gap: 14px; }
   .app-cta-row .btn-light,
   .app-cta-row .btn-outline-ink {

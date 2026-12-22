@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 
   <script type="importmap">
     {
@@ -586,10 +586,70 @@
     </section>
 
     <!-- =========================================================
-         CHAPTER 4 · ESPACIO OSCURO — SOFTWARE & IA (PROMETEOS + APPS)
+         CHAPTER 4 · ESPACIO OSCURO — SOFTWARE & IA (APPS + PROMETEOS)
          ========================================================= -->
     <section class="chapter chapter-software" id="act-software" data-act="4">
-      <!-- PROMETEOS & LOCALIDE MONOLITH CARD (AT TOP OF SOFTWARE & AI) -->
+      <!-- ESCAPARATE DE APPS PROPIAS (RECORRIDO HORIZONTAL 3D EN NEGRO) -->
+      <div
+        class="chapter-collection is-dark app-collection"
+        id="app-showcase"
+        aria-label="Aplicaciones propias"
+        data-i18n-aria-label="apps.tabsAria"
+      >
+        <div class="collection-sticky">
+          <div class="collection-header">
+            <div class="collection-heading">
+              <span class="mono-tag" data-i18n="apps.kicker">APPS PROPIAS · DISEÑO Y DESARROLLO</span>
+              <h2 class="collection-title" data-i18n-html="apps.reelTitle">Apps <em>propias</em></h2>
+              <p class="collection-lead" data-i18n="apps.reelLead">
+                Herramientas móviles diseñadas y programadas en casa para proteger la atención, ordenar el día y conectar en el mundo real.
+              </p>
+            </div>
+            <span class="mono-tag collection-hint" data-i18n="collection.hint">Desliza para recorrer →</span>
+          </div>
+
+          <div class="collection-stage-wrap">
+            <button
+              type="button"
+              class="reel-nav-btn reel-nav-prev"
+              id="apps-prev"
+              aria-label="Anterior"
+              data-i18n-aria-label="reel.prev"
+              disabled
+            >←</button>
+            <div class="collection-stage" id="apps-stage">
+              <div
+                class="collection-track"
+                id="apps-track"
+                role="list"
+                aria-label="Aplicaciones propias"
+                data-i18n-aria-label="apps.tabsAria"
+              ></div>
+            </div>
+            <button
+              type="button"
+              class="reel-nav-btn reel-nav-next"
+              id="apps-next"
+              aria-label="Siguiente"
+              data-i18n-aria-label="reel.next"
+            >→</button>
+          </div>
+
+          <div class="collection-footer">
+            <div class="collection-progress-wrap" aria-hidden="true">
+              <div class="collection-progress-track">
+                <div class="collection-progress-fill" id="apps-progress-fill"></div>
+              </div>
+              <span class="mono-tag collection-counter" id="apps-counter">01 / 04</span>
+            </div>
+            <p class="nda-note collection-note" data-i18n="apps.reelNote">
+              Pulsa cualquier pantalla para verla en grande o descarga directamente en App Store.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMETEOS & LOCALIDE MONOLITH CARD (BELOW APPS IN SOFTWARE & AI) -->
       <div class="prometeos-monolith prometeos-in-dark" id="act-prometeos">
         <div class="prometeos-top-row">
           <div class="prometeos-logo-wrap">
@@ -613,7 +673,6 @@
             </p>
             <div class="prometeos-cta-row">
               <button type="button" class="btn-light" data-open-contact="demo" data-i18n="prometeos.cta1">Solicitar demo ↗</button>
-              <button class="btn-ghost-dark" data-scroll-to="#app-showcase" type="button" data-i18n="prometeos.cta2">Explorar las apps ↓</button>
             </div>
           </div>
         </div>
@@ -774,66 +833,6 @@
               />
             </figure>
           </article>
-        </div>
-      </div>
-
-      <!-- ESCAPARATE DE APPS PROPIAS (RECORRIDO HORIZONTAL 3D EN NEGRO) -->
-      <div
-        class="chapter-collection is-dark app-collection"
-        id="app-showcase"
-        aria-label="Aplicaciones propias"
-        data-i18n-aria-label="apps.tabsAria"
-      >
-        <div class="collection-sticky">
-          <div class="collection-header">
-            <div class="collection-heading">
-              <span class="mono-tag" data-i18n="apps.kicker">APPS PROPIAS · DISEÑO Y DESARROLLO</span>
-              <h2 class="collection-title" data-i18n-html="apps.reelTitle">Apps <em>propias</em></h2>
-              <p class="collection-lead" data-i18n="apps.reelLead">
-                Herramientas móviles diseñadas y programadas en casa para proteger la atención, ordenar el día y conectar en el mundo real.
-              </p>
-            </div>
-            <span class="mono-tag collection-hint" data-i18n="collection.hint">Desliza para recorrer →</span>
-          </div>
-
-          <div class="collection-stage-wrap">
-            <button
-              type="button"
-              class="reel-nav-btn reel-nav-prev"
-              id="apps-prev"
-              aria-label="Anterior"
-              data-i18n-aria-label="reel.prev"
-              disabled
-            >←</button>
-            <div class="collection-stage" id="apps-stage">
-              <div
-                class="collection-track"
-                id="apps-track"
-                role="list"
-                aria-label="Aplicaciones propias"
-                data-i18n-aria-label="apps.tabsAria"
-              ></div>
-            </div>
-            <button
-              type="button"
-              class="reel-nav-btn reel-nav-next"
-              id="apps-next"
-              aria-label="Siguiente"
-              data-i18n-aria-label="reel.next"
-            >→</button>
-          </div>
-
-          <div class="collection-footer">
-            <div class="collection-progress-wrap" aria-hidden="true">
-              <div class="collection-progress-track">
-                <div class="collection-progress-fill" id="apps-progress-fill"></div>
-              </div>
-              <span class="mono-tag collection-counter" id="apps-counter">01 / 04</span>
-            </div>
-            <p class="nda-note collection-note" data-i18n="apps.reelNote">
-              Pulsa cualquier pantalla para verla en grande o descarga directamente en App Store.
-            </p>
-          </div>
         </div>
       </div>
 
