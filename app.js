@@ -540,7 +540,7 @@ const I18N = {
     'prometeos.badge2': 'SISTEMA PROPIO',
     'prometeos.title': 'Creado con <em>prometeOS</em>',
     'prometeos.subtitle': 'y operado desde <span>localIDE</span>',
-    'prometeos.lead': 'Una sola persona, la capacidad de un estudio completo. <strong>prometeOS</strong> es el sistema operativo de IA donde viven el oficio, las reglas y la memoria de cada proyecto; <strong>localIDE</strong> es la aplicación donde se opera todo en local y desde el móvil, sin código a la vista y sin atarse a un único modelo.',
+    'prometeos.lead': 'Una sola persona, la capacidad de un estudio completo. Trabajar con varios agentes de IA suele gastar demasiados tokens y esconder lo que ocurre por dentro, así que construí <strong>localIDE</strong> para operar sistemas multiagente sin programar y <strong>prometeOS</strong> para tenerlo todo conectado a un dashboard con la estructura y los datos de cada proyecto.',
     'prometeos.cta1': 'Solicitar demo ↗',
     'prometeos.cta2': 'Explorar las apps ↓',
     'prometeos.p1Tag': '01 · PROMETEOS',
@@ -592,6 +592,20 @@ const I18N = {
     'prometeos.s2Cap': 'Elige proveedor sin ataduras; las claves se guardan únicamente en tu ordenador.',
     'prometeos.s3Label': 'LOCALIDE · ESTADO VIVO',
     'prometeos.s3Cap': 'Estado vivo, siguiente paso y seguimiento de cada proyecto siempre visibles.',
+    'prometeos.slide1Kicker': '01 · LOCALIDE — MULTIAGENTE SIN PROGRAMAR',
+    'prometeos.slide1Title': 'Multiagente <em>sin programar</em> y sin quemar tokens',
+    'prometeos.slide1Lead': 'Los flujos de IA actuales gastan demasiados tokens y su interfaz no deja ver qué ocurre por dentro. Construí <strong>localIDE</strong> como una interfaz nueva y visual: hablas en lenguaje natural y el equipo de agentes se organiza por proyectos, con cada paso a la vista.',
+    'prometeos.slide1P1': 'Interfaz visual por proyectos y agentes, cero código a la vista',
+    'prometeos.slide1P2': 'Pensada para quien no programa y quiere usar sistemas multiagente',
+    'prometeos.slide1P3': 'Cada proyecto aislado, con su propio equipo y estado vivo',
+    'prometeos.slide2Kicker': '02 · PROMETEOS — DASHBOARD DE ESTRUCTURA Y DATOS',
+    'prometeos.slide2Title': 'El dashboard que <em>lo conecta todo</em>',
+    'prometeos.slide2Lead': 'Todo lo que operas en <strong>localIDE</strong> se conecta a <strong>prometeOS</strong>: un panel central donde ves la estructura completa de cada proyecto y el análisis de sus datos en tiempo real.',
+    'prometeos.slide2P1': 'Estructura completa: organigrama, reglas y memoria de cada proyecto',
+    'prometeos.slide2P2': 'Datos por proyecto: estado, consumo de tokens y trazabilidad',
+    'prometeos.slide2P3': 'Métricas y costes siempre a la vista, listos para auditar',
+    'prometeos.d1Alt': 'Captura real de localIDE con el Project Manager y varios especialistas trabajando en paralelo por proyecto',
+    'prometeos.d2Alt': 'Captura real del dashboard prometeOS mostrando el mapa de vectores e hitos diarios por proyecto',
     'apps.kicker': 'APPS PROPIAS · DISEÑO Y DESARROLLO',
     'apps.tabsAria': 'Aplicaciones propias',
     'apps.reelTitle': 'Apps <em>propias</em>',
@@ -747,7 +761,7 @@ const I18N = {
     'prometeos.badge2': 'IN-HOUSE SYSTEM',
     'prometeos.title': 'Built with <em>prometeOS</em>',
     'prometeos.subtitle': 'and operated from <span>localIDE</span>',
-    'prometeos.lead': 'One person, the capacity of a full studio. <strong>prometeOS</strong> is the AI operating system where the craft, rules and memory of every project live; <strong>localIDE</strong> is the app where everything runs locally and from mobile, with no code in sight and no lock-in to a single model.',
+    'prometeos.lead': 'One person, the capacity of a full studio. Running several AI agents usually burns too many tokens and hides what happens inside, so I built <strong>localIDE</strong> to operate multi-agent systems without code and <strong>prometeOS</strong> to connect it all to a dashboard with the structure and data of every project.',
     'prometeos.cta1': 'Request a demo ↗',
     'prometeos.cta2': 'Explore the apps ↓',
     'prometeos.p1Tag': '01 · PROMETEOS',
@@ -799,6 +813,20 @@ const I18N = {
     'prometeos.s2Cap': 'Choose any provider with no lock-in; your keys stay strictly on your computer.',
     'prometeos.s3Label': 'LOCALIDE · LIVE STATUS',
     'prometeos.s3Cap': 'Live status, next step and tracking for every project always in view.',
+    'prometeos.slide1Kicker': '01 · LOCALIDE — NO-CODE MULTI-AGENT',
+    'prometeos.slide1Title': 'Multi-agent, <em>no code</em>, no token burn',
+    'prometeos.slide1Lead': 'Most AI workflows burn too many tokens and their interface never shows what\'s happening inside. I built <strong>localIDE</strong> as a new, visual interface: you talk in plain language and the agent team organises itself by project, with every step in view.',
+    'prometeos.slide1P1': 'Visual interface by project and agents, zero code in sight',
+    'prometeos.slide1P2': 'Built for non-programmers who want to use multi-agent systems',
+    'prometeos.slide1P3': 'Every project isolated, with its own team and live status',
+    'prometeos.slide2Kicker': '02 · PROMETEOS — STRUCTURE & DATA DASHBOARD',
+    'prometeos.slide2Title': 'The dashboard that <em>connects it all</em>',
+    'prometeos.slide2Lead': 'Everything you operate in <strong>localIDE</strong> connects to <strong>prometeOS</strong>: a central panel showing the full structure of every project and its data analysis in real time.',
+    'prometeos.slide2P1': 'Full structure: org chart, rules and memory of every project',
+    'prometeos.slide2P2': 'Per-project data: status, token usage and traceability',
+    'prometeos.slide2P3': 'Metrics and costs always in view, ready to audit',
+    'prometeos.d1Alt': 'Real screenshot of localIDE with the Project Manager and specialist agents working in parallel per project',
+    'prometeos.d2Alt': 'Real screenshot of the prometeOS dashboard showing the daily vector map and milestones per project',
     'apps.kicker': 'IN-HOUSE APPS · DESIGN & ENGINEERING',
     'apps.tabsAria': 'In-house apps',
     'apps.reelTitle': 'In-house <em>apps</em>',
@@ -867,12 +895,15 @@ function applyLanguage(lang) {
     const key = el.getAttribute('data-i18n-aria-label');
     if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
   });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+  });
   langButtons.forEach((b) => {
     b.classList.toggle('is-active', b.getAttribute('data-lang') === currentLang);
   });
   syncMakerworldLink();
   updateCollectionReelLanguage();
-  syncPrometeosViewerLanguage();
   if (activeLegalKey && legalModal && legalModal.classList.contains('is-open')) {
     renderLegal(activeLegalKey);
   }
@@ -899,125 +930,6 @@ const appsCounter = document.getElementById('apps-counter');
 const appsPrevBtn = document.getElementById('apps-prev');
 const appsNextBtn = document.getElementById('apps-next');
 let appsCardNodes = [];
-
-/* ---------- prometeOS & localIDE 3-Tab Viewer ---------- */
-const PROMETEOS_SHOTS = {
-  agentes: {
-    src: 'assets/images/localide-agentes.webp',
-    width: 1024,
-    height: 591,
-    tabId: 'prometeos-tab-agentes',
-    labelKey: 'prometeos.s1Label',
-    capKey: 'prometeos.s1Cap',
-    alt: {
-      es: 'localIDE — vista de proyecto y equipo de especialistas',
-      en: 'localIDE — project view and specialist team',
-    },
-    captionEs: 'localIDE · Vista de proyecto con chat directo y equipo de especialistas',
-    captionEn: 'localIDE · Project view with direct chat and specialist team',
-  },
-  modelos: {
-    src: 'assets/images/localide-modelos.webp',
-    width: 1024,
-    height: 640,
-    tabId: 'prometeos-tab-modelos',
-    labelKey: 'prometeos.s2Label',
-    capKey: 'prometeos.s2Cap',
-    alt: {
-      es: 'localIDE — configuración multimodelo en local',
-      en: 'localIDE — local multi-model configuration',
-    },
-    captionEs: 'localIDE · Conexión multimodelo con claves guardadas solo en tu ordenador',
-    captionEn: 'localIDE · Multi-model setup with keys stored only on your computer',
-  },
-  estado: {
-    src: 'assets/images/localide-estado.webp',
-    width: 1024,
-    height: 591,
-    tabId: 'prometeos-tab-estado',
-    labelKey: 'prometeos.s3Label',
-    capKey: 'prometeos.s3Cap',
-    alt: {
-      es: 'localIDE — panel de estado vivo del proyecto',
-      en: 'localIDE — live project status panel',
-    },
-    captionEs: 'localIDE · Seguimiento en tiempo real del estado y siguiente paso',
-    captionEn: 'localIDE · Real-time tracking of project status and next step',
-  },
-};
-
-let activePrometeosShot = 'agentes';
-const prometeosTabs = Array.from(document.querySelectorAll('.prometeos-tab'));
-const prometeosPanel = document.getElementById('prometeos-panel');
-const prometeosShotImg = document.getElementById('prometeos-shot-img');
-const prometeosShotLabel = document.getElementById('prometeos-shot-label');
-const prometeosShotCaption = document.getElementById('prometeos-shot-caption');
-let prometeosSwapTimer = null;
-
-function syncPrometeosViewerLanguage() {
-  const shot = PROMETEOS_SHOTS[activePrometeosShot];
-  if (!shot || !prometeosShotImg) return;
-  prometeosShotImg.alt = getLocalized(shot.alt);
-}
-
-function selectPrometeosShot(key) {
-  const shot = PROMETEOS_SHOTS[key];
-  if (!shot || !prometeosPanel || !prometeosShotImg) return;
-  activePrometeosShot = key;
-  const dict = I18N[currentLang];
-
-  prometeosTabs.forEach((tab) => {
-    const isMatch = tab.dataset.shot === key;
-    tab.classList.toggle('is-active', isMatch);
-    tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-  });
-
-  prometeosPanel.setAttribute('aria-labelledby', shot.tabId);
-  prometeosPanel.setAttribute('data-lightbox', shot.src);
-  prometeosPanel.setAttribute('data-caption-es', shot.captionEs);
-  prometeosPanel.setAttribute('data-caption-en', shot.captionEn);
-
-  if (prometeosShotLabel) {
-    prometeosShotLabel.setAttribute('data-i18n', shot.labelKey);
-    if (dict[shot.labelKey] !== undefined) prometeosShotLabel.textContent = dict[shot.labelKey];
-  }
-  if (prometeosShotCaption) {
-    prometeosShotCaption.setAttribute('data-i18n', shot.capKey);
-    if (dict[shot.capKey] !== undefined) prometeosShotCaption.textContent = dict[shot.capKey];
-  }
-
-  const applyImg = () => {
-    prometeosShotImg.src = shot.src;
-    prometeosShotImg.width = shot.width;
-    prometeosShotImg.height = shot.height;
-    prometeosShotImg.alt = getLocalized(shot.alt);
-    prometeosShotImg.classList.remove('is-switching');
-  };
-
-  if (prometeosSwapTimer) {
-    clearTimeout(prometeosSwapTimer);
-    prometeosSwapTimer = null;
-  }
-
-  if (prefersReducedMotion || prometeosShotImg.getAttribute('src') === shot.src) {
-    applyImg();
-    return;
-  }
-
-  prometeosShotImg.classList.add('is-switching');
-  prometeosSwapTimer = setTimeout(applyImg, 130);
-}
-
-prometeosTabs.forEach((tab, idx) => {
-  tab.addEventListener('click', () => selectPrometeosShot(tab.dataset.shot));
-  tab.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault();
-    const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + prometeosTabs.length) % prometeosTabs.length;
-    prometeosTabs[nextIdx].focus();
-    selectPrometeosShot(prometeosTabs[nextIdx].dataset.shot);
-  });
-});
 
 /* ---------- 4-App Showcase Tabs ---------- */
 const appTabs = Array.from(document.querySelectorAll('.app-tab'));

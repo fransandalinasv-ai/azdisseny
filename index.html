@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=45" />
 
   <script type="importmap">
     {
@@ -606,9 +606,10 @@
               <p class="prometeos-subtitle" data-i18n-html="prometeos.subtitle">y operado desde <span>localIDE</span></p>
             </div>
             <p class="prometeos-lead" data-i18n-html="prometeos.lead">
-              Una sola persona, la capacidad de un estudio completo. <strong>prometeOS</strong> es el sistema operativo de IA
-              donde viven el oficio, las reglas y la memoria de cada proyecto; <strong>localIDE</strong> es la aplicación donde
-              se opera todo en local y desde el móvil, sin código a la vista y sin atarse a un único modelo.
+              Una sola persona, la capacidad de un estudio completo. Trabajar con varios agentes de IA suele gastar
+              demasiados tokens y esconder lo que ocurre por dentro, así que construí <strong>localIDE</strong> para operar
+              sistemas multiagente sin programar y <strong>prometeOS</strong> para tenerlo todo conectado a un dashboard
+              con la estructura y los datos de cada proyecto.
             </p>
             <div class="prometeos-cta-row">
               <button type="button" class="btn-light" data-open-contact="demo" data-i18n="prometeos.cta1">Solicitar demo ↗</button>
@@ -703,82 +704,76 @@
           </article>
         </div>
 
-        <div class="prometeos-viewer prometeos-viewer-split" id="prometeos-viewer">
-          <div
-            class="prometeos-tabs prometeos-tabs-stack"
-            role="tablist"
-            aria-label="Vistas de localIDE"
-            data-i18n-aria-label="prometeos.tabsAria"
-          >
-            <button
-              type="button"
-              class="prometeos-tab is-active"
-              role="tab"
-              id="prometeos-tab-agentes"
-              aria-selected="true"
-              aria-controls="prometeos-panel"
-              data-shot="agentes"
-              data-src="assets/images/localide-agentes.webp"
-            >
-              <span class="prometeos-tab-title" data-i18n="prometeos.tab1">01 · Agentes</span>
-              <span class="prometeos-tab-desc" data-i18n="prometeos.s1Cap">Conversación directa con el responsable del proyecto y acceso inmediato a cada especialista.</span>
-            </button>
-            <button
-              type="button"
-              class="prometeos-tab"
-              role="tab"
-              id="prometeos-tab-modelos"
-              aria-selected="false"
-              aria-controls="prometeos-panel"
-              data-shot="modelos"
-              data-src="assets/images/localide-modelos.webp"
-            >
-              <span class="prometeos-tab-title" data-i18n="prometeos.tab2">02 · Multimodelo</span>
-              <span class="prometeos-tab-desc" data-i18n="prometeos.s2Cap">Elige cualquier proveedor sin ataduras; tus claves viven únicamente en tu ordenador.</span>
-            </button>
-            <button
-              type="button"
-              class="prometeos-tab"
-              role="tab"
-              id="prometeos-tab-estado"
-              aria-selected="false"
-              aria-controls="prometeos-panel"
-              data-shot="estado"
-              data-src="assets/images/localide-estado.webp"
-            >
-              <span class="prometeos-tab-title" data-i18n="prometeos.tab3">03 · Estado vivo</span>
-              <span class="prometeos-tab-desc" data-i18n="prometeos.s3Cap">Estado real, siguiente paso y seguimiento de cada proyecto siempre a la vista.</span>
-            </button>
-          </div>
-
-          <figure
-            class="prometeos-shot prometeos-shot-featured"
-            id="prometeos-panel"
-            role="tabpanel"
-            aria-labelledby="prometeos-tab-agentes"
-            data-lightbox="assets/images/localide-agentes.webp"
-            data-caption-es="localIDE · Vista de proyecto con chat directo y equipo de especialistas"
-            data-caption-en="localIDE · Project view with direct chat and specialist team"
-          >
-            <div class="prometeos-shot-bar" aria-hidden="true">
-              <span class="prometeos-shot-dots"><i></i><i></i><i></i></span>
-              <span class="prometeos-shot-label" id="prometeos-shot-label" data-i18n="prometeos.s1Label">LOCALIDE · PROYECTO Y ESPECIALISTAS</span>
-              <span class="prometeos-shot-expand" data-i18n="prometeos.expand">Ampliar ↗</span>
+        <!-- SLIDES 01–02 · LOCALIDE + PROMETEOS -->
+        <div class="prometeos-slides">
+          <!-- SLIDE 01 · LOCALIDE -->
+          <article class="prometeos-slide" id="slide-localide">
+            <div class="prometeos-slide-copy">
+              <span class="mono-tag" data-i18n="prometeos.slide1Kicker">01 · LOCALIDE — MULTIAGENTE SIN PROGRAMAR</span>
+              <h3 class="prometeos-slide-title" data-i18n-html="prometeos.slide1Title">Multiagente <em>sin programar</em> y sin quemar tokens</h3>
+              <p class="prometeos-slide-lead" data-i18n-html="prometeos.slide1Lead">
+                Los flujos de IA actuales gastan demasiados tokens y su interfaz no deja ver qué ocurre por dentro.
+                Construí <strong>localIDE</strong> como una interfaz nueva y visual: hablas en lenguaje natural y el equipo
+                de agentes se organiza por proyectos, con cada paso a la vista.
+              </p>
+              <ul class="prometeos-slide-points">
+                <li data-i18n="prometeos.slide1P1">Interfaz visual por proyectos y agentes, cero código a la vista</li>
+                <li data-i18n="prometeos.slide1P2">Pensada para quien no programa y quiere usar sistemas multiagente</li>
+                <li data-i18n="prometeos.slide1P3">Cada proyecto aislado, con su propio equipo y estado vivo</li>
+              </ul>
             </div>
-            <div class="prometeos-shot-media">
+            <figure
+              class="prometeos-slide-visual"
+              data-lightbox="assets/images/localide-real-agentes.webp"
+              data-caption-es="localIDE · Interfaz real con proyectos y agentes trabajando en paralelo"
+              data-caption-en="localIDE · Real interface with projects and agents working in parallel"
+            >
               <img
-                id="prometeos-shot-img"
-                src="assets/images/localide-agentes.webp"
-                alt="localIDE — vista de proyecto y equipo de especialistas"
-                width="1024"
-                height="591"
+                class="prometeos-diagram-img"
+                src="assets/images/localide-real-agentes.webp"
+                width="1918"
+                height="1031"
                 loading="lazy"
+                decoding="async"
+                data-i18n-alt="prometeos.d1Alt"
+                alt="Captura real de localIDE con el Project Manager y varios especialistas trabajando en paralelo por proyecto"
               />
+            </figure>
+          </article>
+
+          <!-- SLIDE 02 · PROMETEOS -->
+          <article class="prometeos-slide prometeos-slide-reverse" id="slide-prometeos">
+            <div class="prometeos-slide-copy">
+              <span class="mono-tag" data-i18n="prometeos.slide2Kicker">02 · PROMETEOS — DASHBOARD DE ESTRUCTURA Y DATOS</span>
+              <h3 class="prometeos-slide-title" data-i18n-html="prometeos.slide2Title">El dashboard que <em>lo conecta todo</em></h3>
+              <p class="prometeos-slide-lead" data-i18n-html="prometeos.slide2Lead">
+                Todo lo que operas en <strong>localIDE</strong> se conecta a <strong>prometeOS</strong>: un panel central donde ves
+                la estructura completa de cada proyecto y el análisis de sus datos en tiempo real.
+              </p>
+              <ul class="prometeos-slide-points">
+                <li data-i18n="prometeos.slide2P1">Estructura completa: organigrama, reglas y memoria de cada proyecto</li>
+                <li data-i18n="prometeos.slide2P2">Datos por proyecto: estado, consumo de tokens y trazabilidad</li>
+                <li data-i18n="prometeos.slide2P3">Métricas y costes siempre a la vista, listos para auditar</li>
+              </ul>
             </div>
-            <figcaption class="prometeos-shot-caption" id="prometeos-shot-caption" data-i18n="prometeos.s1Cap">
-              Conversación directa con el responsable del proyecto y acceso inmediato a cada especialista.
-            </figcaption>
-          </figure>
+            <figure
+              class="prometeos-slide-visual"
+              data-lightbox="assets/images/prometeos-dashboard-real.webp"
+              data-caption-es="prometeOS · Mapa de vectores e hitos diarios por proyecto"
+              data-caption-en="prometeOS · Daily vector map and milestones per project"
+            >
+              <img
+                class="prometeos-diagram-img"
+                src="assets/images/prometeos-dashboard-real.webp"
+                width="1548"
+                height="839"
+                loading="lazy"
+                decoding="async"
+                data-i18n-alt="prometeos.d2Alt"
+                alt="Captura real del dashboard prometeOS mostrando el mapa de vectores e hitos diarios por proyecto"
+              />
+            </figure>
+          </article>
         </div>
       </div>
 
@@ -1092,6 +1087,6 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=46"></script>
+  <script type="module" src="app.js?v=48"></script>
 </body>
 </html>
